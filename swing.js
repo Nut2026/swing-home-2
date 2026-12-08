@@ -25,6 +25,8 @@ const GRAVITY = 1150 * 0.5;
 // controls horizontal and vertical speed
 const AIR_DRAG = 0.05;
 
+const GROUND_FRICTION = 3.5;
+
 const hero = {
   // controls the starting position of the dot
   x: width * 0.28,
@@ -44,6 +46,8 @@ function update(dt) {
   hero.x += hero.vx * scaledDt;
   hero.y += hero.vy * scaledDt;
 
+  const onGround = hero.y >= height - 24;
+
   // left collision
   if (hero.x < 24) {
     hero.x = 24;
@@ -59,6 +63,14 @@ function update(dt) {
   if (hero.y > height - 24) {
     hero.y = height - 24;
     hero.vy = -Math.abs(hero.vy) * 0.45;
+  }
+
+  if (onGround) {
+    const groundDamping = Math.max(0, 1 - GROUND_FRICTION * scaledDt);
+    hero.vx *= groundDamping;
+    if (Math.abs(hero.vx) < 0.5) {
+      hero.vx = 0;
+    }
   }
 }
 
