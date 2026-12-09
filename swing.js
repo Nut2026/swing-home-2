@@ -1,3 +1,11 @@
+/*
+Web slinging logic:
+A. Shooting: Pick an anchor point and shoot a web there. Swing.
+B. Falling: Release. Fall.
+C. Swinging: Pick another anchor point. Pull up a little *while* swinging.
+Swing again.
+*/
+
 "use strict";
 
 const svg = document.getElementById("scene");
@@ -18,13 +26,10 @@ resize();
 
 // controls overall speed
 const MOTION_SCALE = 0.25;
-
 // controls floating and drifting, i.e. moonwalking
 const GRAVITY = 1150 * 0.5;
-
 // controls horizontal and vertical speed
 const AIR_DRAG = 0.05;
-
 const GROUND_FRICTION = 3.5;
 
 const hero = {
@@ -35,6 +40,20 @@ const hero = {
   vx: 250 * 0.5,
   vy: 0
 };
+
+let state = "falling";
+
+const anchor = {
+    x: width * 0.55,
+    y: 0,
+    shootProgress: 0
+};
+
+function pickAnchor() {
+  anchor.x = Math.min(width - 60, Math.max(60, hero.x + width * 0.22));
+  anchor.y = 0;
+  anchor.shootProgress = 0;
+}
 
 function update(dt) {
   const scaledDt = dt * MOTION_SCALE;
@@ -72,12 +91,40 @@ function update(dt) {
       hero.vx = 0;
     }
   }
+
+  const SHOOT_SPEED = 3.5;
+
+  if (state === "falling") {
+    if (hero.y > height * 0.35 && hero.vy > 0) {
+      pickAnchor();
+      state = "shooting";
+    }
+  } else if (state === "shooting") {
+    anchor.shootProgress += SHOOT_SPEED * scaledDt;
+    if (anchor.shootProgress >= 1) {
+      anchor.shootProgress = 1;
+      state = "swinging";
+    }
+  }
 }
 
 function draw() {
-  webLine.setAttribute("opacity", "0");
   heroDot.setAttribute("cx", hero.x);
   heroDot.setAttribute("cy", hero.y);
+
+  if (state === "shooting" || state === "swinging") {
+    const t = state === "swinging" ? 1 : anchor.shootProgress;
+    const tipX = hero.x + (anchor.x - hero.x) * t;
+    const tipY = hero.y + (anchor.y - hero.y) * t;
+
+    webLine.setAttribute("opacity", "1");
+    webLine.setAttribute("x1", hero.x);
+    webLine.setAttribute("y1", hero.y);
+    webLine.setAttribute("x2", tipX);
+    webLine.setAttribute("y2", tipY);
+  } else {
+    webLine.setAttribute("opacity", "0");
+  }
 }
 
 let lastTime = performance.now();
