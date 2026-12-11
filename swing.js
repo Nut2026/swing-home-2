@@ -32,6 +32,21 @@ const GRAVITY = 1150 * 0.5;
 const AIR_DRAG = 0.05;
 const GROUND_FRICTION = 3.5;
 
+const SHOOT_SPEED = 3.5;
+
+// controls the springiness of the web-
+// the lower the more artificial; any higher it rockets
+const WEB_STIFFNESS = 45;
+// 'damp' out in-and-out radial bouncing
+// the higher the more clean (and artificial) the swing;
+// i also realised the higher it is the more heavy the dot seems, i.e.
+// the dot is incapable of pulling itself up
+const WEB_DAMPING = 7;
+// -and releases when the web stretches past this length
+const BASE_REST_LENGTH = 170;
+// pixels per scaled second pulled in while swinging
+const REEL_SPEED = 30;
+
 const hero = {
   // controls the starting position of the dot
   x: width * 0.28,
@@ -46,13 +61,15 @@ let state = "falling";
 const anchor = {
     x: width * 0.55,
     y: 0,
-    shootProgress: 0
+    shootProgress: 0,
+    ropeLength: BASE_REST_LENGTH
 };
 
 function pickAnchor() {
   anchor.x = Math.min(width - 60, Math.max(60, hero.x + width * 0.22));
   anchor.y = 0;
   anchor.shootProgress = 0;
+  anchor.ropeLength = Math.max(90, Math.min(BASE_REST_LENGTH, Math.hypot(anchor.x - hero.x, anchor.y - hero.y)));
 }
 
 function update(dt) {
@@ -92,8 +109,6 @@ function update(dt) {
     }
   }
 
-  const SHOOT_SPEED = 3.5;
-
   if (state === "falling") {
     if (hero.y > height * 0.35 && hero.vy > 0) {
       pickAnchor();
@@ -104,6 +119,30 @@ function update(dt) {
     if (anchor.shootProgress >= 1) {
       anchor.shootProgress = 1;
       state = "swinging";
+    }
+  } else if (state === "swinging") {
+    anchor.ropeLength = Math.max(70, anchor.ropeLength - REEL_SPEED * scaledDt);
+
+    const dx = anchor.x - hero.x;
+    const dy = anchor.y - hero.y;
+    // distance between dot and anchor from Pythagorean theorem
+    const dist = Math.hypot(dx, dy);
+
+    if (dist > anchor.ropeLength && dist > 0.001) {
+      const nx = dx / dist;
+      const ny = dy / dist;
+      const stretch = dist - anchor.ropeLength;
+      // dot's velocity along the web
+      const alongVel = hero.vx * nx + hero.vy * ny;
+      // webs can only pull; webs can't push
+      const pull = stretch * WEB_STIFFNESS - alongVel * WEB_DAMPING;
+
+      hero.vx += nx * pull * scaledDt;
+      hero.vy += ny * pull * scaledDt;
+    }
+
+    if (hero.x > anchor.x && hero.vy < 0) {
+      state = "falling";
     }
   }
 }
