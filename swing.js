@@ -47,6 +47,11 @@ const BASE_REST_LENGTH = 170;
 // pixels per scaled second pulled in while swinging
 const REEL_SPEED = 30;
 
+// this fixes a bug where the dot loops forever
+// but, could be adjusted soon to condone 'a few loops' as, hey, it's cool
+// and definitely possible to loop - just not ten or twenty times
+const MAX_SWING_TIME = 1.6;
+
 const hero = {
   // controls the starting position of the dot
   x: width * 0.28,
@@ -65,12 +70,19 @@ const anchor = {
     ropeLength: BASE_REST_LENGTH
 };
 
+const MAX_DEFLECTION_ANGLE = Math.PI * 0.38;
+
 function pickAnchor() {
-  anchor.x = Math.min(width - 60, Math.max(60, hero.x + width * 0.22));
+  const randomAngle = (Math.random() * 2 - 1) * MAX_DEFLECTION_ANGLE;
+  const rawAnchorX = hero.x + hero.y * Math.tan(randomAngle);
+  // anchor.x is the clamped rawAnchorX (screen dimensions)
+  anchor.x = Math.min(width - 24, Math.max(24, rawAnchorX));
   anchor.y = 0;
   anchor.shootProgress = 0;
   anchor.ropeLength = Math.max(90, Math.min(BASE_REST_LENGTH, Math.hypot(anchor.x - hero.x, anchor.y - hero.y)));
 }
+
+let swingTime = 0;
 
 function update(dt) {
   const scaledDt = dt * MOTION_SCALE;
@@ -118,9 +130,11 @@ function update(dt) {
     anchor.shootProgress += SHOOT_SPEED * scaledDt;
     if (anchor.shootProgress >= 1) {
       anchor.shootProgress = 1;
+      swingTime = 0;
       state = "swinging";
     }
   } else if (state === "swinging") {
+    swingTime += scaledDt;
     anchor.ropeLength = Math.max(70, anchor.ropeLength - REEL_SPEED * scaledDt);
 
     const dx = anchor.x - hero.x;
@@ -141,7 +155,10 @@ function update(dt) {
       hero.vy += ny * pull * scaledDt;
     }
 
-    if (hero.x > anchor.x && hero.vy < 0) {
+    const releasedOnUpswing = swingTime > 0.35 && hero.vy < 0 && Math.abs(hero.x - anchor.x) > 20;
+    const releasedByTimeout = swingTime >= MAX_SWING_TIME;
+
+    if (releasedOnUpswing || releasedByTimeout) {
       state = "falling";
     }
   }
