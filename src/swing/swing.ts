@@ -1,0 +1,227 @@
+/*
+Web slinging logic:
+A. Shooting: Pick an anchor point and shoot a web there. Swing.
+B. Falling: Release. Fall.
+C. Swinging: Pick another anchor point. Pull up a little *while* swinging.
+Swing again.
+*/
+
+"use strict";
+
+type SwingState = "falling" | "shooting" | "swinging";
+
+export function startSwing(scene: SVGSVGElement): () => void {
+  const svg = scene;
+  const webLine = svg.querySelector<SVGLineElement>("#web");
+  const heroDot = svg.querySelector<SVGCircleElement>("#hero");
+
+  if (!webLine || !heroDot) {
+    throw new Error("Swing scene must contain #web and #hero");
+  }
+
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+
+  // controls overall speed
+  const MOTION_SCALE = 0.25;
+  // controls floating and drifting, i.e. moonwalking
+  const GRAVITY = 1150 * 0.5;
+  // controls horizontal and vertical speed
+  const AIR_DRAG = 0.05;
+  const GROUND_FRICTION = 3.5;
+
+  const SHOOT_SPEED = 3.5;
+
+  // controls the springiness of the web-
+  // the lower the more artificial; any higher it rockets
+  const WEB_STIFFNESS = 45;
+  // 'damp' out in-and-out radial bouncing
+  // the higher the more clean (and artificial) the swing;
+  // i also realised the higher it is the more heavy the dot seems, i.e.
+  // the dot is incapable of pulling itself up
+  const WEB_DAMPING = 7;
+  // -and releases when the web stretches past this length
+  const BASE_REST_LENGTH = 170;
+  // pixels per scaled second pulled in while swinging
+  const REEL_SPEED = 30;
+
+  // this fixes a bug where the dot loops forever
+  // but, could be adjusted soon to condone 'a few loops' as, hey, it's cool
+  // and definitely possible to loop - just not ten or twenty times
+  const MAX_SWING_TIME = 1.6;
+
+  const hero = {
+    // controls the starting position of the dot
+    x: width * 0.28,
+    y: height * 0.25,
+    // controls the dot's motion, v as in velocity
+    vx: 250 * 0.5,
+    vy: 0,
+  };
+
+  let state: SwingState = "falling";
+
+  const anchor = {
+    x: width * 0.55,
+    y: 0,
+    shootProgress: 0,
+    ropeLength: BASE_REST_LENGTH,
+  };
+
+  const MAX_DEFLECTION_ANGLE = Math.PI * 0.38;
+
+  function pickAnchor() {
+    const randomAngle = (Math.random() * 2 - 1) * MAX_DEFLECTION_ANGLE;
+    const rawAnchorX = hero.x + hero.y * Math.tan(randomAngle);
+    // anchor.x is the clamped rawAnchorX (screen dimensions)
+    anchor.x = Math.min(width - 24, Math.max(24, rawAnchorX));
+    anchor.y = 0;
+    anchor.shootProgress = 0;
+    anchor.ropeLength = Math.max(
+      90,
+      Math.min(
+        BASE_REST_LENGTH,
+        Math.hypot(anchor.x - hero.x, anchor.y - hero.y)
+      )
+    );
+  }
+
+  let swingTime = 0;
+
+  function update(dt: number) {
+    const scaledDt = dt * MOTION_SCALE;
+
+    const drag = Math.max(0, 1 - AIR_DRAG * scaledDt);
+    hero.vx *= drag;
+    hero.vy = hero.vy * drag + GRAVITY * scaledDt;
+
+    hero.x += hero.vx * scaledDt;
+    hero.y += hero.vy * scaledDt;
+
+    const onGround = hero.y >= height - 24;
+
+    // left collision
+    if (hero.x < 24) {
+      hero.x = 24;
+      // bounce factors controlling how bunny it is
+      hero.vx = Math.abs(hero.vx) * 0.75;
+      // right collision
+    } else if (hero.x > width - 24) {
+      hero.x = width - 24;
+      hero.vx = -Math.abs(hero.vx) * 0.75;
+    }
+
+    // bottom collision
+    if (hero.y > height - 24) {
+      hero.y = height - 24;
+      hero.vy = -Math.abs(hero.vy) * 0.45;
+    }
+
+    if (onGround) {
+      const groundDamping = Math.max(0, 1 - GROUND_FRICTION * scaledDt);
+      hero.vx *= groundDamping;
+      if (Math.abs(hero.vx) < 0.5) {
+        hero.vx = 0;
+      }
+    }
+
+    if (state === "falling") {
+      if (hero.y > height * 0.35 && hero.vy > 0) {
+        pickAnchor();
+        state = "shooting";
+      }
+    } else if (state === "shooting") {
+      anchor.shootProgress += SHOOT_SPEED * scaledDt;
+      if (anchor.shootProgress >= 1) {
+        anchor.shootProgress = 1;
+        swingTime = 0;
+        state = "swinging";
+      }
+    } else if (state === "swinging") {
+      swingTime += scaledDt;
+      anchor.ropeLength = Math.max(
+        70,
+        anchor.ropeLength - REEL_SPEED * scaledDt
+      );
+
+      const dx = anchor.x - hero.x;
+      const dy = anchor.y - hero.y;
+      // distance between dot and anchor from Pythagorean theorem
+      const dist = Math.hypot(dx, dy);
+
+      if (dist > anchor.ropeLength && dist > 0.001) {
+        const nx = dx / dist;
+        const ny = dy / dist;
+        const stretch = dist - anchor.ropeLength;
+        // dot's velocity along the web
+        const alongVel = hero.vx * nx + hero.vy * ny;
+        // webs can only pull; webs can't push
+        const pull = stretch * WEB_STIFFNESS - alongVel * WEB_DAMPING;
+
+        hero.vx += nx * pull * scaledDt;
+        hero.vy += ny * pull * scaledDt;
+      }
+
+      const releasedOnUpswing =
+        swingTime > 0.35 && hero.vy < 0 && Math.abs(hero.x - anchor.x) > 20;
+      const releasedByTimeout = swingTime >= MAX_SWING_TIME;
+
+      if (releasedOnUpswing || releasedByTimeout) {
+        state = "falling";
+      }
+    }
+  }
+
+  function draw() {
+    heroDot.setAttribute("cx", String(hero.x));
+    heroDot.setAttribute("cy", String(hero.y));
+
+    if (state === "shooting" || state === "swinging") {
+      const t = state === "swinging" ? 1 : anchor.shootProgress;
+      const tipX = hero.x + (anchor.x - hero.x) * t;
+      const tipY = hero.y + (anchor.y - hero.y) * t;
+
+      webLine.setAttribute("opacity", "1");
+      webLine.setAttribute("x1", String(hero.x));
+      webLine.setAttribute("y1", String(hero.y));
+      webLine.setAttribute("x2", String(tipX));
+      webLine.setAttribute("y2", String(tipY));
+    } else {
+      webLine.setAttribute("opacity", "0");
+    }
+  }
+
+  let lastTime = performance.now();
+  let frameId = 0;
+  let running = true;
+
+  function gameLoop(currentTime: number) {
+    if (!running) return;
+
+    const dt = Math.min((currentTime - lastTime) / 1000, 1 / 30);
+    lastTime = currentTime;
+
+    update(dt);
+    draw();
+
+    frameId = requestAnimationFrame(gameLoop);
+  }
+
+  draw();
+  frameId = requestAnimationFrame(gameLoop);
+
+  return () => {
+    running = false;
+    cancelAnimationFrame(frameId);
+    window.removeEventListener("resize", resize);
+  };
+}
