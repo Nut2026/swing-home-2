@@ -23,7 +23,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
   }
 
   const svg = scene;
-  const webLine = requireElement<SVGLineElement>(svg, "#web");
+  const webLine = requireElement<SVGPathElement>(svg, "#web");
   const heroDot = requireElement<SVGCircleElement>(svg, "#hero");
 
   let width = window.innerWidth;
@@ -74,6 +74,8 @@ export function startSwing(scene: SVGSVGElement): () => void {
     vx: 250 * 0.5,
     vy: 0,
   };
+
+  const WEB_PIXEL = 2;
 
   let state: SwingState = "falling";
 
@@ -188,6 +190,48 @@ export function startSwing(scene: SVGSVGElement): () => void {
     }
   }
 
+  // Bresenham's line algorithm
+  // feel free to understand history's history here
+  // https://en.wikipedia.org/wiki/Bresenham's_line_algorithm
+  function pixelWebPath(
+    x1: number,
+    y1: number,
+    x2: number,
+    y2: number,
+    step: number
+  ): string {
+    let x = Math.round(x1 / step);
+    let y = Math.round(y1 / step);
+    const tx = Math.round(x2 / step);
+    const ty = Math.round(y2 / step);
+
+    const dx = Math.abs(tx - x);
+    const sx = x < tx ? 1 : -1;
+    const dy = -Math.abs(ty - y);
+    const sy = y < ty ? 1 : -1;
+    let err = dx + dy;
+
+    let d = `M ${x * step} ${y * step}`;
+
+    while (x !== tx || y !== ty) {
+      const e2 = 2 * err;
+
+      if (e2 >= dy) {
+        err += dy;
+        x += sx;
+        d += ` H ${x * step}`;
+      }
+
+      if (e2 <= dx) {
+        err += dx;
+        y += sy;
+        d += ` V ${y * step}`;
+      }
+    }
+
+    return d;
+  }
+
   function draw() {
     heroDot.setAttribute("cx", String(hero.x));
     heroDot.setAttribute("cy", String(hero.y));
@@ -198,10 +242,10 @@ export function startSwing(scene: SVGSVGElement): () => void {
       const tipY = hero.y + (anchor.y - hero.y) * t;
 
       webLine.setAttribute("opacity", "1");
-      webLine.setAttribute("x1", String(hero.x));
-      webLine.setAttribute("y1", String(hero.y));
-      webLine.setAttribute("x2", String(tipX));
-      webLine.setAttribute("y2", String(tipY));
+      webLine.setAttribute(
+        "d",
+        pixelWebPath(hero.x, hero.y, tipX, tipY, WEB_PIXEL)
+      );
     } else {
       webLine.setAttribute("opacity", "0");
     }

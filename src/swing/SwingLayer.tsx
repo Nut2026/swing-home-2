@@ -13,7 +13,7 @@ export default function SpideyLayer() {
 
   return (
     <svg ref={sceneRef} id="scene">
-      <line id="web" x1="200" y1="0" x2="200" y2="120" />
+      <path id="web" fill="none" />
       <circle id="hero" cx="0" cy="0" r="10" />
     </svg>
   )

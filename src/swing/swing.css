@@ -9,9 +9,12 @@
 }
 
 #web {
-  stroke: #5a625e;
+  fill: none;
+  stroke: #ffffff;
   stroke-width: 2;
-  stroke-linecap: round;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  shape-rendering: crispEdges;
 }
 
 #hero {
