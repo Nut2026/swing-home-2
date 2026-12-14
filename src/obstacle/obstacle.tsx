@@ -1,6 +1,7 @@
 import "./obstacle.css";
 import pixelBox from "../assets/pixel-box.svg";
 import pixelPill from "../assets/pixel-pill.svg";
+import pixelRedacted from "../assets/pixel-redacted.svg";
 
 export default function ObstaclePanel() {
   return (
@@ -70,6 +71,15 @@ export default function ObstaclePanel() {
           preserveAspectRatio="none"
         />
       </g>
+
+      <image
+        href={pixelRedacted}
+        x="900"
+        y="0"
+        width="800"
+        height="800"
+        preserveAspectRatio="xMidYMid meet"
+      />
     </svg>
   );
 }
