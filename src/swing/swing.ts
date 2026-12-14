@@ -11,13 +11,20 @@ Swing again.
 type SwingState = "falling" | "shooting" | "swinging";
 
 export function startSwing(scene: SVGSVGElement): () => void {
-  const svg = scene;
-  const webLine = svg.querySelector<SVGLineElement>("#web");
-  const heroDot = svg.querySelector<SVGCircleElement>("#hero");
-
-  if (!webLine || !heroDot) {
-    throw new Error("Swing scene must contain #web and #hero");
+  function requireElement<T extends Element>(
+    root: ParentNode,
+    selector: string
+  ): T {
+    const element = root.querySelector<T>(selector);
+    if (!element) {
+      throw new Error(`Missing required element: ${selector}`);
+    }
+    return element;
   }
+
+  const svg = scene;
+  const webLine = requireElement<SVGLineElement>(svg, "#web");
+  const heroDot = requireElement<SVGCircleElement>(svg, "#hero");
 
   let width = window.innerWidth;
   let height = window.innerHeight;
