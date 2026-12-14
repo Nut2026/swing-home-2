@@ -1,4 +1,4 @@
-import SwingLayer from "./swing/swingLayer";
+import SwingLayer from "./swing/SwingLayer";
 
 export default function App() {
   return (
