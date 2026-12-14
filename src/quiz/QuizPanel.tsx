@@ -13,7 +13,7 @@ export default function QuizPanel() {
       <g transform="translate(0 -135)">
         <image
           href={pixelBox}
-          x="245"
+          x="0"
           y="220"
           width="950"
           height="650"
@@ -23,7 +23,7 @@ export default function QuizPanel() {
         {/* timer */}
         <image
           href={pixelBox}
-          x="265"
+          x="20"
           y="190"
           width="85"
           height="100"
@@ -33,7 +33,7 @@ export default function QuizPanel() {
         {/* round box */}
         <image
           href={pixelBox}
-          x="535"
+          x="290"
           y="190"
           width="180"
           height="100"
@@ -43,7 +43,7 @@ export default function QuizPanel() {
         {/* clue box */}
         <image
           href={pixelBox}
-          x="725"
+          x="480"
           y="190"
           width="180"
           height="100"
@@ -53,7 +53,7 @@ export default function QuizPanel() {
         {/* attempt box */}
         <image
           href={pixelBox}
-          x="990"
+          x="745"
           y="190"
           width="180"
           height="100"
@@ -63,7 +63,7 @@ export default function QuizPanel() {
         {/* riddle pill */}
         <image
           href={pixelPill}
-          x="245"
+          x="0"
           y="680"
           width="950"
           height="300"
