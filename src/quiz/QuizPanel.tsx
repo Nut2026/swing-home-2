@@ -1,7 +1,6 @@
 import "./quiz.css";
-
-const BORDER = "#A87900";
-const BORDER_WIDTH = 6;
+import pixelBox from "../assets/pixel-box.svg";
+import pixelPill from "../assets/pixel-pill.svg";
 
 export default function QuizPanel() {
   return (
@@ -11,73 +10,64 @@ export default function QuizPanel() {
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
     >
-      <g transform="translate(0 -88)">
-        {/* quiz box */}
-        <rect
+      <g transform="translate(0 -135)">
+        <image
+          href={pixelBox}
           x="245"
-          y="260"
+          y="220"
           width="950"
-          height="540"
-          fill="#FFF3B0"
-          stroke={BORDER}
-          strokeWidth={BORDER_WIDTH}
+          height="650"
+          preserveAspectRatio="none"
         />
 
-        {/* timer circle */}
-        <circle
-          cx="273"
-          cy="204"
-          r="28"
-          fill="#FFE066"
-          stroke={BORDER}
-          strokeWidth={BORDER_WIDTH}
+        {/* timer */}
+        <image
+          href={pixelBox}
+          x="265"
+          y="190"
+          width="85"
+          height="100"
+          preserveAspectRatio="none"
         />
 
         {/* round box */}
-        <rect
-          x="559"
-          y="180"
-          width="220"
-          height="48"
-          rx="14"
-          fill="#FFED9E"
-          stroke={BORDER}
-          strokeWidth={BORDER_WIDTH}
+        <image
+          href={pixelBox}
+          x="535"
+          y="190"
+          width="180"
+          height="100"
+          preserveAspectRatio="none"
         />
 
         {/* clue box */}
-        <rect
-          x="791"
-          y="180"
-          width="90"
-          height="48"
-          rx="14"
-          fill="#FFE58F"
-          stroke={BORDER}
-          strokeWidth={BORDER_WIDTH}
+        <image
+          href={pixelBox}
+          x="725"
+          y="190"
+          width="180"
+          height="100"
+          preserveAspectRatio="none"
         />
 
         {/* attempt box */}
-        <rect
-          x="1015"
-          y="180"
+        <image
+          href={pixelBox}
+          x="990"
+          y="190"
           width="180"
-          height="48"
-          fill="#FFF6C9"
-          stroke={BORDER}
-          strokeWidth={BORDER_WIDTH}
+          height="100"
+          preserveAspectRatio="none"
         />
 
         {/* riddle pill */}
-        <rect
+        <image
+          href={pixelPill}
           x="245"
-          y="848"
+          y="680"
           width="950"
-          height="52"
-          rx="26"
-          fill="#FFE58F"
-          stroke={BORDER}
-          strokeWidth={BORDER_WIDTH}
+          height="300"
+          preserveAspectRatio="none"
         />
       </g>
     </svg>
