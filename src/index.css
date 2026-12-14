@@ -4,5 +4,9 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #c9ccd4;
+  background-color: #c9ccd4;
+  background-image: url("./assets/pixel-mosaic.svg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
