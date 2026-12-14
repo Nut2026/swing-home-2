@@ -1,11 +1,11 @@
-import "./quiz.css";
+import "./obstacle.css";
 import pixelBox from "../assets/pixel-box.svg";
 import pixelPill from "../assets/pixel-pill.svg";
 
-export default function QuizPanel() {
+export default function ObstaclePanel() {
   return (
     <svg
-      className="quiz-panel"
+      className="obstacle-panel"
       viewBox="0 0 1440 900"
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
@@ -20,7 +20,7 @@ export default function QuizPanel() {
           preserveAspectRatio="none"
         />
 
-        {/* timer */}
+        {/* "timer" */}
         <image
           href={pixelBox}
           x="20"
@@ -30,7 +30,7 @@ export default function QuizPanel() {
           preserveAspectRatio="none"
         />
 
-        {/* round box */}
+        {/* "round box" */}
         <image
           href={pixelBox}
           x="290"
@@ -40,7 +40,7 @@ export default function QuizPanel() {
           preserveAspectRatio="none"
         />
 
-        {/* clue box */}
+        {/* "clue box" */}
         <image
           href={pixelBox}
           x="480"
@@ -50,7 +50,7 @@ export default function QuizPanel() {
           preserveAspectRatio="none"
         />
 
-        {/* attempt box */}
+        {/* "attempt box" */}
         <image
           href={pixelBox}
           x="745"
@@ -60,7 +60,7 @@ export default function QuizPanel() {
           preserveAspectRatio="none"
         />
 
-        {/* riddle pill */}
+        {/* "riddle pill" */}
         <image
           href={pixelPill}
           x="0"

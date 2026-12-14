@@ -1,2 +1,3 @@
-# swing-home-2
-A creative Spidey-themed quiz website about one of my favourite films, Spider-man: No Way Home!
+## swing home
+
+A super simple yet super entertaining end product from twiddling with physics, math, numbers, and more math: a web-shooting dot in the web!

@@ -1,11 +1,11 @@
 import SwingLayer from "./swing/SwingLayer";
-import QuizPanel from "./quiz/QuizPanel";
+import ObstaclePanel from "./obstacle/obstacle";
 
 export default function App() {
   return (
     <main className="app">
       <SwingLayer />
-      <QuizPanel />
+      <ObstaclePanel />
     </main>
   );
 }
