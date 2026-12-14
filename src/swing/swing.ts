@@ -41,9 +41,9 @@ export function startSwing(scene: SVGSVGElement): () => void {
   // controls overall speed
   const MOTION_SCALE = 0.25;
   // controls floating and drifting, i.e. moonwalking
-  const GRAVITY = 1150 * 0.5;
+  const GRAVITY = 1150;
   // controls horizontal and vertical speed
-  const AIR_DRAG = 0.05;
+  const AIR_DRAG = 0.2;
   const GROUND_FRICTION = 3.5;
 
   const SHOOT_SPEED = 3.5;
