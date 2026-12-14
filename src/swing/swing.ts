@@ -24,7 +24,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
 
   const svg = scene;
   const webLine = requireElement<SVGPathElement>(svg, "#web");
-  const heroDot = requireElement<SVGCircleElement>(svg, "#hero");
+  const heroDot = requireElement<SVGImageElement>(svg, "#hero");
 
   let width = window.innerWidth;
   let height = window.innerHeight;
@@ -233,8 +233,8 @@ export function startSwing(scene: SVGSVGElement): () => void {
   }
 
   function draw() {
-    heroDot.setAttribute("cx", String(hero.x));
-    heroDot.setAttribute("cy", String(hero.y));
+    heroDot.setAttribute("x", String(hero.x - 10));
+    heroDot.setAttribute("y", String(hero.y - 10));
 
     if (state === "shooting" || state === "swinging") {
       const t = state === "swinging" ? 1 : anchor.shootProgress;

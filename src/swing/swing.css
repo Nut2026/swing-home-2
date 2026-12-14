@@ -18,5 +18,5 @@
 }
 
 #hero {
-  fill: #8f2424;
+  image-rendering: pixelated;
 }

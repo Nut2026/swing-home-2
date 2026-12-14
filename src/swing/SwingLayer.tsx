@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import './swing.css'
 import { startSwing } from './swing'
+import pixelHero from '../assets/pixel-hero.svg'
 
 export default function SpideyLayer() {
   const sceneRef = useRef<SVGSVGElement>(null)
@@ -14,7 +15,7 @@ export default function SpideyLayer() {
   return (
     <svg ref={sceneRef} id="scene">
       <path id="web" fill="none" />
-      <circle id="hero" cx="0" cy="0" r="10" />
+      <image id="hero" href={pixelHero}/>
     </svg>
   )
 }
