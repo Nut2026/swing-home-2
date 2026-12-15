@@ -66,7 +66,15 @@ export function startSwing(scene: SVGSVGElement): () => void {
   // and definitely possible to loop - just not ten or twenty times
   const MAX_SWING_TIME = 1.6;
 
-  const WALL_BOUNCE = 0.75;
+  // how hard it reflects
+  const OBSTACLE_BOUNCE = 0.75;
+  
+  // how hard is it to break it
+  const BREAK_SPEED_THRESHOLD = 1000;
+
+  // should it slow down when crashing through them?
+  // the lower the slower
+  const BREAK_MOMENTUM_KEEP = 0.85;
 
   const hero = {
     // controls the starting position of the dot
@@ -106,6 +114,12 @@ export function startSwing(scene: SVGSVGElement): () => void {
     );
   }
 
+  function clearActiveSquare(el: SVGGraphicsElement) {
+    el.style.fill = "";
+    el.setAttribute("fill", "#D8F3FF");
+    el.removeAttribute("data-active");
+  }
+
   // crash (in the near future decide whether to refactor to crash.ts)
   function collideWithActiveSquares() {
     const mosaicSvg = document.querySelector<SVGSVGElement>(".obstacle-mosaic svg");
@@ -136,15 +150,39 @@ export function startSwing(scene: SVGSVGElement): () => void {
         const minVertical = Math.min(overlapTop, overlapBottom);
 
         if (minHorizontal <= minVertical) {
-          if (hero.x < box.left + box.width / 2) {
+          const hittingLeftSide = hero.x < box.left + box.width / 2;
+          const impactSpeed = hittingLeftSide
+            ? Math.max(0, hero.vx)
+            : Math.max(0, -hero.vx);
+
+          if (impactSpeed >= BREAK_SPEED_THRESHOLD) {
+            hero.vx *= BREAK_MOMENTUM_KEEP;
+            hero.vy *= BREAK_MOMENTUM_KEEP;
+            clearActiveSquare(el);
+            continue;
+          }
+
+          if (hittingLeftSide) {
             hero.x = box.left - 10;
-            hero.vx = -Math.abs(hero.vx) * WALL_BOUNCE;
+            hero.vx = -Math.abs(hero.vx) * OBSTACLE_BOUNCE;
           } else {
             hero.x = box.right + 10;
-            hero.vx = Math.abs(hero.vx) * WALL_BOUNCE;
+            hero.vx = Math.abs(hero.vx) * OBSTACLE_BOUNCE;
           }
         } else {
-          if (hero.y < box.top + box.height / 2) {
+          const hittingTopSide = hero.y < box.top + box.height / 2;
+          const impactSpeed = hittingTopSide
+            ? Math.max(0, hero.vy)
+            : Math.max(0, -hero.vy);
+
+          if (impactSpeed >= BREAK_SPEED_THRESHOLD) {
+            hero.vx *= BREAK_MOMENTUM_KEEP;
+            hero.vy *= BREAK_MOMENTUM_KEEP;
+            clearActiveSquare(el);
+            continue;
+          }
+
+          if (hittingTopSide) {
             hero.y = box.top - 10;
             hero.vy = -Math.abs(hero.vy) * 0.45;
           } else {
