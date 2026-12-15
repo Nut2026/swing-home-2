@@ -75,11 +75,13 @@ export function startSwing(scene: SVGSVGElement): () => void {
   // the lower the slower
   const BREAK_MOMENTUM_KEEP = 0.85;
 
-  const STUCK_X_TOLERANCE = 18;
-  const STUCK_Y_TOLERANCE = 18;
+  const STUCK_X_TOLERANCE = 20;
+  const STUCK_Y_TOLERANCE = 20;
   // number of times hero shoots
   // before understanding it's stuck
   const STUCK_SHOOT_TOLERANCE = 3;
+
+  const POWER_DECAY_PER_SHOOT = 0.12;
 
   const hero = {
     // controls the starting position of the dot
@@ -259,6 +261,8 @@ export function startSwing(scene: SVGSVGElement): () => void {
         beforeShootY = hero.y;
         if (waitingForBreak) {
           power = Math.min(2.2, power + 0.15);
+        } else if (stuckShootStreak === 0) {
+          power = Math.max(1, power - POWER_DECAY_PER_SHOOT);
         }
         pickAnchor();
         fallingTime = 0;
@@ -274,6 +278,8 @@ export function startSwing(scene: SVGSVGElement): () => void {
     } else if (state === "swinging") {
       swingTime += scaledDt;
       if (waitingForBreak) {
+        // differs from falling as the longer hero
+        // stays swinging (*scaledDt), the more momentum it builds
         power = Math.min(2.2, power + 0.65 * scaledDt);
       }
 
@@ -314,6 +320,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
           }
         } else {
           stuckShootStreak = 0;
+          waitingForBreak = false;
         }
 
         state = "falling";
