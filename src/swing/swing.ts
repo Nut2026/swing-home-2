@@ -157,6 +157,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
   }
 
   let swingTime = 0;
+  let fallingTime = 0;
 
   function update(dt: number) {
     const scaledDt = dt * MOTION_SCALE;
@@ -198,8 +199,10 @@ export function startSwing(scene: SVGSVGElement): () => void {
     }
 
     if (state === "falling") {
-      if (hero.y > height * 0.35 && hero.vy > 0) {
+      fallingTime += dt;
+      if (hero.y > height * 0.35 && hero.vy > 0 || fallingTime > 8) {
         pickAnchor();
+        fallingTime = 0;
         state = "shooting";
       }
     } else if (state === "shooting") {
