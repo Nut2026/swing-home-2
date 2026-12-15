@@ -1,1 +1,251 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 26.458 26.458" xmlns:v="https://vecta.io/nano"><g fill="#a87900"><path d="M3.369 5.099h1.323v1.323H3.369z"/><path d="M3.369 6.406h1.323v1.323H3.369z"/><path d="M2.082 6.406h1.323v1.323H2.082z"/><path d="M.794 6.406h1.323v1.323H.794zm3.898-2.494h1.323v1.323H4.692z"/></g><g transform="matrix(-1 0 0 1 6.614762 13.285462)" fill="#a87900"><use href="#B"/><use href="#B" y="1.307"/><use href="#C"/><path d="M.6 7.922h1.323v1.323H.6z"/><use href="#D"/></g><g fill="#a87900"><use href="#E"/><use href="#E" y="1.307"/><use href="#E" x="-1.287" y="1.307"/><use href="#E" x="-2.575" y="1.307"/><use href="#E" x="1.323" y="-1.187"/></g><g transform="matrix(-1 0 0 1 26.264869 -1.516084)" fill="#a87900"><use href="#B"/><use href="#B" y="1.307"/><use href="#C"/><path d="M.6 7.922h1.323v1.323H.6z"/><use href="#D"/></g><path d="M.794 7.729h4.255v11.112H.794zm5.221 14.802v-4.255h14.429v4.255zm0-14.364V3.912h14.429v4.255zm15.394-.551h4.255v11.112h-4.255z" fill="#fff3b0"/><path d="M20.487 19.735v-1.48h-7.253H5.98v1.451 1.451H4.737 3.494v-.651-.651h-.681-.681v-.503-.503h1.48 1.48v-5.566-5.566h-.178-.178V6.501 5.287h.622.622v1.451 1.451h7.253 7.253V6.738 5.287h.622.622v1.155 1.155h-.178-.178v5.566 5.566h1.48 1.48v.592.592h-.681-.681v.651.651H21.73h-1.243z" fill="#e4e4b8"/><defs ><path id="B" d="M3.175 6.615h1.323v1.323H3.175z"/><path id="C" d="M1.888 7.922H3.21v1.323H1.888z"/><path id="D" d="M4.498 5.428h1.323v1.323H4.498z"/><path id="E" d="M23.019 19.916h1.323v1.323h-1.323z"/></defs></svg>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="100"
+   height="100"
+   viewBox="0 0 26.458 26.458"
+   version="1.1"
+   id="svg17"
+   sodipodi:docname="pixel-box.svg"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview17"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="5.6568543"
+     inkscape:cx="57.452426"
+     inkscape:cy="58.778251"
+     inkscape:window-width="1600"
+     inkscape:window-height="829"
+     inkscape:window-x="1592"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg17" />
+  <g
+     fill="#a87900"
+     id="g4">
+    <rect
+       style="fill:#504416;fill-opacity:1;stroke-width:0.279634"
+       id="rect19"
+       width="1.3229992"
+       height="2.849529"
+       x="4.6920004"
+       y="4.8794703" />
+    <rect
+       style="fill:#504416;fill-opacity:1;stroke-width:0.271698"
+       id="rect20"
+       width="1.3230001"
+       height="2.6300004"
+       x="20.443871"
+       y="5.0989161" />
+    <rect
+       style="fill:#504416;fill-opacity:1;stroke-width:0.280962"
+       id="rect21"
+       width="1.323"
+       height="1.3385394"
+       x="23.019001"
+       y="18.577461" />
+    <rect
+       style="fill:#504416;fill-opacity:1;stroke-width:0.272254"
+       id="rect22"
+       width="2.6110003"
+       height="2.6775959"
+       x="20.443998"
+       y="18.545404" />
+    <rect
+       style="fill:#504416;fill-opacity:1;stroke-width:0.279325"
+       id="rect23"
+       width="1.323"
+       height="1.3229992"
+       x="2.1167622"
+       y="18.577461" />
+    <rect
+       style="fill:#504416;fill-opacity:1;stroke-width:0.271698"
+       id="rect24"
+       width="2.5749998"
+       height="2.6300013"
+       x="3.4397621"
+       y="18.577461" />
+  </g>
+  <g
+     transform="matrix(-1 0 0 1 26.264869 -1.516084)"
+     fill="#a87900"
+     id="g16">
+    <use
+       href="#B"
+       id="use13" />
+    <use
+       href="#B"
+       y="1.307"
+       id="use14" />
+    <use
+       href="#C"
+       id="use15" />
+    <path
+       d="M.6 7.922h1.323v1.323H.6z"
+       id="path15" />
+    <use
+       href="#D"
+       id="use16"
+       transform="translate(0,-0.136)" />
+  </g>
+  <g
+     transform="translate(0.1940002,-1.5159999)"
+     fill="#a87900"
+     id="g16-8">
+    <use
+       href="#B"
+       id="use13-3" />
+    <use
+       href="#B"
+       y="1.307"
+       id="use14-4" />
+    <use
+       href="#C"
+       id="use15-8" />
+    <path
+       d="M 0.6,7.922 H 1.923 V 9.245 H 0.6 Z"
+       id="path15-4" />
+    <use
+       href="#D"
+       id="use16-9"
+       transform="translate(0,-0.136)" />
+  </g>
+  <defs
+     id="defs17">
+    <path
+       id="B"
+       d="M3.175 6.615h1.323v1.323H3.175z" />
+    <path
+       id="C"
+       d="M1.888 7.922H3.21v1.323H1.888z" />
+    <path
+       id="D"
+       d="M4.498 5.428h1.323v1.323H4.498z" />
+    <path
+       id="E"
+       d="M23.019 19.916h1.323v1.323h-1.323z" />
+  </defs>
+  <rect
+     style="fill:#fff3b0;fill-opacity:1;stroke-width:0.262751"
+     id="rect17"
+     width="24.871"
+     height="10.848461"
+     x="0.79400003"
+     y="7.7289996" />
+  <rect
+     style="fill:#fff3b0;fill-opacity:1;stroke-width:0.265544"
+     id="rect18"
+     width="14.429"
+     height="18.770084"
+     x="6.0149999"
+     y="3.7759161" />
+  <rect
+     style="fill:#504416;fill-opacity:1;stroke-width:0.278934"
+     id="rect21-3"
+     width="1.323"
+     height="1.31929"
+     x="19.120998"
+     y="21.223" />
+  <rect
+     style="fill:#504416;fill-opacity:1;stroke-width:0.278934"
+     id="rect21-3-3"
+     width="1.323"
+     height="1.31929"
+     x="6.0147619"
+     y="21.209316" />
+  <rect
+     style="fill:#504416;fill-opacity:1;stroke-width:0.278934"
+     id="rect21-3-1"
+     width="1.323"
+     height="1.31929"
+     x="0.79400003"
+     y="17.409708" />
+  <rect
+     style="fill:#504416;fill-opacity:1;stroke-width:0.278934"
+     id="rect21-3-7"
+     width="1.323"
+     height="1.31929"
+     x="24.341999"
+     y="17.40971" />
+  <rect
+     style="fill:#504416;fill-opacity:1;stroke-width:0.278934"
+     id="rect21-3-4"
+     width="1.323"
+     height="1.31929"
+     x="3.3690002"
+     y="7.7290001" />
+  <rect
+     style="fill:#504416;fill-opacity:1;stroke-width:0.278934"
+     id="rect21-3-6"
+     width="1.323"
+     height="1.31929"
+     x="6.0150003"
+     y="3.7778552" />
+  <rect
+     style="fill:#504416;fill-opacity:1;stroke-width:0.278934"
+     id="rect21-3-10"
+     width="1.323"
+     height="1.31929"
+     x="19.120869"
+     y="3.777771" />
+  <rect
+     style="fill:#504416;fill-opacity:1;stroke-width:0.278934"
+     id="rect21-3-9"
+     width="1.323"
+     height="1.31929"
+     x="21.766869"
+     y="7.7289162" />
+  <g
+     transform="matrix(-1,0,0,1,6.6147619,13.285461)"
+     fill="#a87900"
+     id="g16-5">
+    <use
+       href="#B"
+       id="use13-5" />
+    <use
+       href="#B"
+       y="1.307"
+       id="use14-3" />
+    <use
+       href="#C"
+       id="use15-3" />
+    <path
+       d="M 0.6,7.922 H 1.923 V 9.245 H 0.6 Z"
+       id="path15-3" />
+    <use
+       href="#D"
+       id="use16-7"
+       transform="translate(0,-0.136)" />
+  </g>
+  <g
+     transform="translate(19.844998,13.301)"
+     fill="#a87900"
+     id="g16-80">
+    <use
+       href="#B"
+       id="use13-8" />
+    <use
+       href="#B"
+       y="1.307"
+       id="use14-8" />
+    <use
+       href="#C"
+       id="use15-0" />
+    <path
+       d="M 0.6,7.922 H 1.923 V 9.245 H 0.6 Z"
+       id="path15-6" />
+    <use
+       href="#D"
+       id="use16-8"
+       transform="translate(0,-0.136)" />
+  </g>
+</svg>
