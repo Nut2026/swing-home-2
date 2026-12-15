@@ -1,0 +1,89 @@
+import { useEffect, useMemo, useRef } from 'react';
+import rawMosaicSvg from '../assets/pixel-mosaic.svg?raw';
+import './obstacle.css';
+
+const COLOURS = ['#2B5E3C', '#16301F', '#5A2D6E'];
+
+type OriginalFill = {
+  styleFill: string;
+  attrFill: string | null;
+};
+
+function prepareSvgMarkup(svgString: string): string {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(svgString, 'image/svg+xml');
+  const svg = doc.querySelector('svg');
+  if (!svg) return svgString;
+
+  svg.style.removeProperty('width');
+  svg.style.removeProperty('height');
+
+  if (!svg.hasAttribute('viewBox')) {
+    const rawW = parseFloat(svg.getAttribute('width') || '0');
+    const rawH = parseFloat(svg.getAttribute('height') || '0');
+    if (rawW > 0 && rawH > 0) {
+      svg.setAttribute('viewBox', `0 0 ${rawW} ${rawH}`);
+    }
+  }
+
+  svg.setAttribute('width', '100%');
+  svg.setAttribute('height', '100%');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+
+  return svg.outerHTML;
+}
+
+export function ObstacleMosaic() {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const preparedSvg = useMemo(() => prepareSvgMarkup(rawMosaicSvg), []);
+
+  useEffect(() => {
+    const svg = containerRef.current?.querySelector('svg');
+    if (!svg) return;
+
+    const originalFills = new WeakMap<SVGGraphicsElement, OriginalFill>();
+    const activeSquares = new WeakSet<SVGGraphicsElement>();
+    const squares = svg.querySelectorAll<SVGGraphicsElement>('rect, path');
+
+    squares.forEach((square) => {
+      square.style.cursor = 'pointer';
+      originalFills.set(square, {
+        styleFill: square.style.fill,
+        attrFill: square.getAttribute('fill'),
+      });
+    });
+
+    const handleClick = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      const square = target?.closest<SVGGraphicsElement>('rect, path');
+      if (!square || !svg.contains(square)) return;
+
+      if (activeSquares.has(square)) {
+        const initial = originalFills.get(square);
+        square.style.fill = initial?.styleFill ?? '';
+        if (initial?.attrFill !== null && initial?.attrFill !== undefined) {
+          square.setAttribute('fill', initial.attrFill);
+        } else {
+          square.removeAttribute('fill');
+        }
+        activeSquares.delete(square);
+      } else {
+        const randomColor = COLOURS[Math.floor(Math.random() * COLOURS.length)];
+        square.style.fill = randomColor;
+        square.setAttribute('fill', randomColor);
+        activeSquares.add(square);
+      }
+    };
+
+    svg.addEventListener('click', handleClick);
+    return () => svg.removeEventListener('click', handleClick);
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className="obstacle-mosaic"
+      dangerouslySetInnerHTML={{ __html: preparedSvg }}
+    />
+  );
+}
