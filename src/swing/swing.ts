@@ -68,13 +68,18 @@ export function startSwing(scene: SVGSVGElement): () => void {
 
   // how hard it reflects
   const OBSTACLE_BOUNCE = 0.75;
-  
   // how hard is it to break it
   const BREAK_SPEED_THRESHOLD = 1000;
 
   // should it slow down when crashing through them?
   // the lower the slower
   const BREAK_MOMENTUM_KEEP = 0.85;
+
+  const STUCK_X_TOLERANCE = 18;
+  const STUCK_Y_TOLERANCE = 18;
+  // number of times hero shoots
+  // before understanding it's stuck
+  const STUCK_SHOOT_TOLERANCE = 3;
 
   const hero = {
     // controls the starting position of the dot
@@ -114,10 +119,20 @@ export function startSwing(scene: SVGSVGElement): () => void {
     );
   }
 
+  let beforeShootX = hero.x;
+  let beforeShootY = hero.y;
+  let stuckShootStreak = 0;
+  // i.e., keep boosting
+  let waitingForBreak = false;
+  let power = 1;
+
   function clearActiveSquare(el: SVGGraphicsElement) {
     el.style.fill = "";
     el.setAttribute("fill", "#D8F3FF");
     el.removeAttribute("data-active");
+    waitingForBreak = false;
+    stuckShootStreak = 0;
+    power = Math.max(1, power - 0.35);
   }
 
   // crash (in the near future decide whether to refactor to crash.ts)
@@ -128,6 +143,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
     const activeEls = mosaicSvg.querySelectorAll<SVGGraphicsElement>(
       '[data-active="true"]'
     );
+    const effectiveBreakThreshold = BREAK_SPEED_THRESHOLD / power;
 
     for (const el of activeEls) {
       const box = el.getBoundingClientRect();
@@ -155,7 +171,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
             ? Math.max(0, hero.vx)
             : Math.max(0, -hero.vx);
 
-          if (impactSpeed >= BREAK_SPEED_THRESHOLD) {
+          if (impactSpeed >= effectiveBreakThreshold) {
             hero.vx *= BREAK_MOMENTUM_KEEP;
             hero.vy *= BREAK_MOMENTUM_KEEP;
             clearActiveSquare(el);
@@ -175,7 +191,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
             ? Math.max(0, hero.vy)
             : Math.max(0, -hero.vy);
 
-          if (impactSpeed >= BREAK_SPEED_THRESHOLD) {
+          if (impactSpeed >= effectiveBreakThreshold) {
             hero.vx *= BREAK_MOMENTUM_KEEP;
             hero.vy *= BREAK_MOMENTUM_KEEP;
             clearActiveSquare(el);
@@ -239,6 +255,11 @@ export function startSwing(scene: SVGSVGElement): () => void {
     if (state === "falling") {
       fallingTime += dt;
       if (hero.y > height * 0.35 && hero.vy > 0 || fallingTime > 8) {
+        beforeShootX = hero.x;
+        beforeShootY = hero.y;
+        if (waitingForBreak) {
+          power = Math.min(2.2, power + 0.15);
+        }
         pickAnchor();
         fallingTime = 0;
         state = "shooting";
@@ -252,9 +273,13 @@ export function startSwing(scene: SVGSVGElement): () => void {
       }
     } else if (state === "swinging") {
       swingTime += scaledDt;
+      if (waitingForBreak) {
+        power = Math.min(2.2, power + 0.65 * scaledDt);
+      }
+
       anchor.ropeLength = Math.max(
         70,
-        anchor.ropeLength - REEL_SPEED * scaledDt
+        anchor.ropeLength - REEL_SPEED * power * scaledDt
       );
 
       const dx = anchor.x - hero.x;
@@ -269,8 +294,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
         // dot's velocity along the web
         const alongVel = hero.vx * nx + hero.vy * ny;
         // webs can only pull; webs can't push
-        const pull = stretch * WEB_STIFFNESS - alongVel * WEB_DAMPING;
-
+        const pull = stretch * WEB_STIFFNESS * power - alongVel * WEB_DAMPING;
         hero.vx += nx * pull * scaledDt;
         hero.vy += ny * pull * scaledDt;
       }
@@ -280,6 +304,18 @@ export function startSwing(scene: SVGSVGElement): () => void {
       const releasedByTimeout = swingTime >= MAX_SWING_TIME;
 
       if (releasedOnUpswing || releasedByTimeout) {
+        const withinX = Math.abs(hero.x - beforeShootX) <= STUCK_X_TOLERANCE;
+        const withinY = Math.abs(hero.y - beforeShootY) <= STUCK_Y_TOLERANCE;
+
+        if (withinX || withinY) {
+          stuckShootStreak += 1;
+          if (stuckShootStreak >= STUCK_SHOOT_TOLERANCE) {
+            waitingForBreak = true;
+          }
+        } else {
+          stuckShootStreak = 0;
+        }
+
         state = "falling";
       }
     }
