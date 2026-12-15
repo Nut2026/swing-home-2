@@ -24,9 +24,9 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      showgrid="true"
-     inkscape:zoom="0.5585648"
-     inkscape:cx="274.81145"
-     inkscape:cy="264.06963"
+     inkscape:zoom="0.78992992"
+     inkscape:cx="720.31707"
+     inkscape:cy="338.63764"
      inkscape:window-width="1600"
      inkscape:window-height="829"
      inkscape:window-x="1592"
@@ -4684,13 +4684,6 @@
        y="185" />
     <rect
        style="fill:#1d3f74;fill-opacity:1;stroke-width:1.32292"
-       id="rect3-1-47-4256"
-       width="5"
-       height="5"
-       x="-1.0536743e-06"
-       y="187.58958" />
-    <rect
-       style="fill:#1d3f74;fill-opacity:1;stroke-width:1.32292"
        id="rect3-1-47-524"
        width="5"
        height="5"
@@ -4738,13 +4731,6 @@
        height="5"
        x="9.999999"
        y="185" />
-    <rect
-       style="fill:#1d3f74;fill-opacity:1;stroke-width:1.32292"
-       id="rect3-1-47-832"
-       width="5"
-       height="5"
-       x="9.999999"
-       y="187.58958" />
     <rect
        style="fill:#1d3f74;fill-opacity:1;stroke-width:1.32292"
        id="rect3-1-47-699"
@@ -11974,11 +11960,19 @@
      transform="scale(-1,1)" />
   <rect
      style="fill:#b8b8b8;fill-opacity:1;stroke-width:0.54008"
+     id="rect2-8-79-2"
+     width="5.000001"
+     height="5.000001"
+     x="-250"
+     y="80"
+     transform="scale(-1,1)" />
+  <rect
+     style="fill:#b8b8b8;fill-opacity:1;stroke-width:0.54008"
      id="rect2-8-75"
      width="5.000001"
      height="5.000001"
      x="-250"
-     y="82.020828"
+     y="85"
      transform="scale(-1,1)" />
   <rect
      style="fill:#b8b8b8;fill-opacity:1;stroke-width:0.54008"
@@ -15328,14 +15322,7 @@
      id="rect2-12-185"
      width="5.000001"
      height="5.000001"
-     x="32.5625"
-     y="90" />
-  <rect
-     style="fill:#c41e2a;fill-opacity:1;stroke-width:0.54008"
-     id="rect2-12-097"
-     width="5.000001"
-     height="5.000001"
-     x="37.589584"
+     x="35"
      y="90" />
   <rect
      style="fill:#c41e2a;fill-opacity:1;stroke-width:0.54008"
@@ -17663,13 +17650,6 @@
      height="5.000001"
      x="15"
      y="70" />
-  <rect
-     style="fill:#24599c;fill-opacity:1;stroke-width:0.54008"
-     id="rect2-12-0-877"
-     width="5.000001"
-     height="5.000001"
-     x="12.454163"
-     y="80" />
   <rect
      style="fill:#24599c;fill-opacity:1;stroke-width:0.54008"
      id="rect2-12-0-321"
