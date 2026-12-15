@@ -66,11 +66,13 @@ export function ObstacleMosaic() {
         } else {
           square.removeAttribute('fill');
         }
+        square.removeAttribute('data-active');
         activeSquares.delete(square);
       } else {
         const randomColor = COLOURS[Math.floor(Math.random() * COLOURS.length)];
         square.style.fill = randomColor;
         square.setAttribute('fill', randomColor);
+        square.setAttribute('data-active', 'true');
         activeSquares.add(square);
       }
     };

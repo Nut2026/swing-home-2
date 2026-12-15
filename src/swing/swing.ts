@@ -66,6 +66,8 @@ export function startSwing(scene: SVGSVGElement): () => void {
   // and definitely possible to loop - just not ten or twenty times
   const MAX_SWING_TIME = 1.6;
 
+  const WALL_BOUNCE = 0.75;
+
   const hero = {
     // controls the starting position of the dot
     x: width * 0.28,
@@ -104,6 +106,56 @@ export function startSwing(scene: SVGSVGElement): () => void {
     );
   }
 
+  // crash (in the near future decide whether to refactor to crash.ts)
+  function collideWithActiveSquares() {
+    const mosaicSvg = document.querySelector<SVGSVGElement>(".obstacle-mosaic svg");
+    if (!mosaicSvg) return;
+
+    const activeEls = mosaicSvg.querySelectorAll<SVGGraphicsElement>(
+      '[data-active="true"]'
+    );
+
+    for (const el of activeEls) {
+      const box = el.getBoundingClientRect();
+      if (box.width <= 0 || box.height <= 0) continue;
+
+      const closestX = Math.max(box.left, Math.min(hero.x, box.right));
+      const closestY = Math.max(box.top, Math.min(hero.y, box.bottom));
+
+      const dx = hero.x - closestX;
+      const dy = hero.y - closestY;
+      const distSq = dx * dx + dy * dy;
+
+      if (distSq < 10 * 10) {
+        const overlapLeft = Math.abs(hero.x + 10 - box.left);
+        const overlapRight = Math.abs(box.right - (hero.x - 10));
+        const overlapTop = Math.abs(hero.y + 10 - box.top);
+        const overlapBottom = Math.abs(box.bottom - (hero.y - 10));
+
+        const minHorizontal = Math.min(overlapLeft, overlapRight);
+        const minVertical = Math.min(overlapTop, overlapBottom);
+
+        if (minHorizontal <= minVertical) {
+          if (hero.x < box.left + box.width / 2) {
+            hero.x = box.left - 10;
+            hero.vx = -Math.abs(hero.vx) * WALL_BOUNCE;
+          } else {
+            hero.x = box.right + 10;
+            hero.vx = Math.abs(hero.vx) * WALL_BOUNCE;
+          }
+        } else {
+          if (hero.y < box.top + box.height / 2) {
+            hero.y = box.top - 10;
+            hero.vy = -Math.abs(hero.vy) * 0.45;
+          } else {
+            hero.y = box.bottom + 10;
+            hero.vy = Math.abs(hero.vy) * 0.45;
+          }
+        }
+      }
+    }
+  }
+
   let swingTime = 0;
 
   function update(dt: number) {
@@ -134,6 +186,8 @@ export function startSwing(scene: SVGSVGElement): () => void {
       hero.y = height - 24;
       hero.vy = -Math.abs(hero.vy) * 0.45;
     }
+
+    collideWithActiveSquares();
 
     if (onGround) {
       const groundDamping = Math.max(0, 1 - GROUND_FRICTION * scaledDt);
