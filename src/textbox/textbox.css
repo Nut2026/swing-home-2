@@ -21,12 +21,16 @@
   align-items: center;
   gap: clamp(10px, 2vh, 24px);
   pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .textbox-portal {
   position: relative;
   width: min(800px, 92vw);
   pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
   --textbox-ink: rgb(78, 27, 11);
 }
@@ -39,6 +43,8 @@
   display: block;
   width: 100%;
   height: auto;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .textbox-portal__input {
@@ -92,5 +98,7 @@
   height: auto;
   pointer-events: auto;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
 }
