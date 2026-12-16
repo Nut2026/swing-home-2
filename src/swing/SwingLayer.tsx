@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import './swing.css'
 import { startSwing } from './swing'
-import pixelHero from '../assets/pixel-hero.svg'
+import pixelHero from '../assets/images/pixel-hero.svg'
 
 export default function SpideyLayer() {
   const sceneRef = useRef<SVGSVGElement>(null)

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-import rawMosaicSvg from '../assets/pixel-mosaic.svg?raw';
+import rawMosaicSvg from '../assets/images/pixel-mosaic.svg?raw';
 import './obstacle.css';
 
 const COLOURS = ['#2B5E3C', '#16301F', '#5A2D6E'];
