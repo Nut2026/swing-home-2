@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "PixelifySans";
+  src: url("../assets/fonts/PixelifySans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 .textbox-overlay {
   position: fixed;
   inset: 0;
@@ -29,6 +37,12 @@
   pointer-events: auto;
   cursor: default;
   user-select: none;
+  font-family: "PixelifySans", monospace;
+  font-weight: 700;
+  font-size: clamp(1rem, 2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: rgb(78, 27, 11);
 }
 
 .textbox-cursor {
