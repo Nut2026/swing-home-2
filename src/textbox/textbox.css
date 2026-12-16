@@ -69,6 +69,7 @@
 
 .textbox-portal__input > span:first-child {
   flex-shrink: 0;
+  white-space: pre;
 }
 
 .textbox-cursor {
