@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import frame1 from "../assets/images/textbox-portal/pixel-textbox-portal.svg";
+import frame1 from "../assets/images/textbox-portal/pixel-textbox-portal-1.svg";
 import frame2 from "../assets/images/textbox-portal/pixel-textbox-portal-2.svg";
 import frame3 from "../assets/images/textbox-portal/pixel-textbox-portal-3.svg";
 import frame4 from "../assets/images/textbox-portal/pixel-textbox-portal-4.svg";
