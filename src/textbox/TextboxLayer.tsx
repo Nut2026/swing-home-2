@@ -16,27 +16,29 @@ import "./textbox.css";
 
 type TextboxVariant = "portal" | "phantom";
 
-const TEXTBOX_PORTAL_FRAMES = [
-  portalTextbox1,
-  portalTextbox2,
-  portalTextbox3,
-  portalTextbox4,
-  portalTextbox5,
-  portalTextbox4,
-  portalTextbox3,
-  portalTextbox2,
-];
-
-const TEXTBOX_PHANTOM_FRAMES = [
-  phantomTextbox1,
-  phantomTextbox2,
-  phantomTextbox3,
-  phantomTextbox4,
-  phantomTextbox5,
-  phantomTextbox4,
-  phantomTextbox3,
-  phantomTextbox2,
-];
+const PING_PONG = [0, 1, 2, 3, 4, 3, 2, 1];
+const FRAMES: Record<TextboxVariant, string[]> = {
+  portal: PING_PONG.map(
+    (i) =>
+      [
+        portalTextbox1,
+        portalTextbox2,
+        portalTextbox3,
+        portalTextbox4,
+        portalTextbox5,
+      ][i]
+  ),
+  phantom: PING_PONG.map(
+    (i) =>
+      [
+        phantomTextbox1,
+        phantomTextbox2,
+        phantomTextbox3,
+        phantomTextbox4,
+        phantomTextbox5,
+      ][i]
+  ),
+};
 
 const FRAME_DURATION_MS = 1000;
 
@@ -59,8 +61,7 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
   const boxRef = useRef<HTMLDivElement | null>(null);
   const cursorRef = useRef<HTMLSpanElement | null>(null);
 
-  const activeFrames =
-    variant === "portal" ? TEXTBOX_PORTAL_FRAMES : TEXTBOX_PHANTOM_FRAMES;
+  const activeFrames = FRAMES[variant];
   const activeArrow = variant === "portal" ? phantomArrow : portalArrow;
 
   useEffect(() => {
