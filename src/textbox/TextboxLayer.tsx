@@ -4,6 +4,7 @@ import frame2 from "../assets/images/textbox-portal/pixel-textbox-portal-2.svg";
 import frame3 from "../assets/images/textbox-portal/pixel-textbox-portal-3.svg";
 import frame4 from "../assets/images/textbox-portal/pixel-textbox-portal-4.svg";
 import frame5 from "../assets/images/textbox-portal/pixel-textbox-portal-5.svg";
+import { markTextboxDismissed } from "./dismissClickGuard";
 import "./textbox.css";
 
 const PING_PONG_FRAMES = [
@@ -59,12 +60,14 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
 
     function handlePointerDownOutside(e: PointerEvent) {
       if (boxRef.current && !boxRef.current.contains(e.target as Node)) {
+        markTextboxDismissed();
         setFocused(false);
       }
     }
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("pointerdown", handlePointerDownOutside);
+
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("pointerdown", handlePointerDownOutside);

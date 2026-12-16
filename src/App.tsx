@@ -1,5 +1,5 @@
 import SwingLayer from "./swing/SwingLayer";
-import { ObstacleMosaic } from "./obstacle/obstacleMosiac";
+import { ObstacleMosaic } from "./obstacle/ObstacleMosaic";
 import { TextboxLayer } from "./textbox/TextboxLayer";
 
 export default function App() {
