@@ -110,6 +110,12 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
     };
   }, [focused, variant]);
 
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    el.scrollLeft = el.scrollWidth;
+  }, [activeValue, focused, variant]);
+
   function handleToggleVariant() {
     setVariant((prev) => (prev === "portal" ? "phantom" : "portal"));
     setFrameIndex(0);

@@ -46,7 +46,10 @@
   inset: 16% 10%;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  padding-right: 14px;
+  overflow: hidden;
+  white-space: nowrap;
   pointer-events: auto;
   cursor: default;
   user-select: none;
@@ -58,17 +61,13 @@
   color: var(--textbox-ink);
 }
 
-.textbox-group__arrow {
-  display: block;
-  width: clamp(56px, 10vw, 128px);
-  height: auto;
-  pointer-events: auto;
-  cursor: pointer;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+.textbox-portal__input > span:first-child {
+  flex-shrink: 0;
 }
 
 .textbox-cursor {
   display: inline-block;
+  flex-shrink: 0;
   width: 10px;
   height: 1.15em;
   margin-left: 2px;
@@ -85,4 +84,13 @@
   100% {
     opacity: 0;
   }
+}
+
+.textbox-group__arrow {
+  display: block;
+  width: clamp(56px, 10vw, 128px);
+  height: auto;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
 }
