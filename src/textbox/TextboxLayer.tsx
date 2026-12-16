@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import frame1 from "../assets/images/textbox-portal/pixel-textbox-portal-1.svg";
-import frame2 from "../assets/images/textbox-portal/pixel-textbox-portal-2.svg";
-import frame3 from "../assets/images/textbox-portal/pixel-textbox-portal-3.svg";
-import frame4 from "../assets/images/textbox-portal/pixel-textbox-portal-4.svg";
-import frame5 from "../assets/images/textbox-portal/pixel-textbox-portal-5.svg";
+import portalTextbox1 from "../assets/images/textbox-portal/pixel-textbox-portal-1.svg";
+import portalTextbox2 from "../assets/images/textbox-portal/pixel-textbox-portal-2.svg";
+import portalTextbox3 from "../assets/images/textbox-portal/pixel-textbox-portal-3.svg";
+import portalTextbox4 from "../assets/images/textbox-portal/pixel-textbox-portal-4.svg";
+import portalTextbox5 from "../assets/images/textbox-portal/pixel-textbox-portal-5.svg";
+import phantomArrow from "../assets/images/textbox-portal/pixel-arrow-phantom.svg";
 import { markTextboxDismissed } from "./dismissClickGuard";
 import "./textbox.css";
 
-const PING_PONG_FRAMES = [
-  frame1,
-  frame2,
-  frame3,
-  frame4,
-  frame5,
-  frame4,
-  frame3,
-  frame2,
+const TEXTBOX_PORTAL_FRAMES = [
+  portalTextbox1,
+  portalTextbox2,
+  portalTextbox3,
+  portalTextbox4,
+  portalTextbox5,
+  portalTextbox4,
+  portalTextbox3,
+  portalTextbox2,
 ];
 const FRAME_DURATION_MS = 1000;
 
@@ -33,7 +34,7 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
     if (!visible) return;
 
     const intervalId = window.setInterval(() => {
-      setFrameIndex((prev) => (prev + 1) % PING_PONG_FRAMES.length);
+      setFrameIndex((prev) => (prev + 1) % TEXTBOX_PORTAL_FRAMES.length);
     }, FRAME_DURATION_MS);
 
     return () => window.clearInterval(intervalId);
@@ -78,21 +79,29 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
 
   return (
     <div className="textbox-overlay">
-      <div className="textbox-portal">
+      <div className="textbox-group">
+        <div className="textbox-portal">
+          <img
+            className="textbox-portal__sprite"
+            src={TEXTBOX_PORTAL_FRAMES[frameIndex]}
+            alt=""
+            draggable={false}
+          />
+          <div
+            ref={boxRef}
+            className="textbox-portal__input"
+            onClick={() => setFocused(true)}
+          >
+            <span>{value}</span>
+            {focused && <span className="textbox-cursor" aria-hidden="true" />}
+          </div>
+        </div>
         <img
-          className="textbox-portal__sprite"
-          src={PING_PONG_FRAMES[frameIndex]}
+          className="textbox-group__arrow"
+          src={phantomArrow}
           alt=""
           draggable={false}
         />
-        <div
-          ref={boxRef}
-          className="textbox-portal__input"
-          onClick={() => setFocused(true)}
-        >
-          <span>{value}</span>
-          {focused && <span className="textbox-cursor" aria-hidden="true" />}
-        </div>
       </div>
     </div>
   );

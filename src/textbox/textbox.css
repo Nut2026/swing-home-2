@@ -15,6 +15,14 @@
   z-index: 0;
 }
 
+.textbox-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2vh, 24px);
+  pointer-events: none;
+}
+
 .textbox-portal {
   position: relative;
   width: min(800px, 92vw);
@@ -43,6 +51,14 @@
   line-height: 1.15;
   letter-spacing: 0.02em;
   color: rgb(78, 27, 11);
+}
+
+.textbox-group__arrow {
+  display: block;
+  width: clamp(56px, 10vw, 128px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
 }
 
 .textbox-cursor {
