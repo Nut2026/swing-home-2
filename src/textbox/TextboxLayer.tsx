@@ -52,8 +52,12 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
     portal: "",
     phantom: "",
   });
+  const [cursor, setCursor] = useState(0);
+
   const activeValue = values[variant];
+  const activeCursor = Math.min(cursor, activeValue.length);
   const boxRef = useRef<HTMLDivElement | null>(null);
+  const cursorRef = useRef<HTMLSpanElement | null>(null);
 
   const activeFrames =
     variant === "portal" ? TEXTBOX_PORTAL_FRAMES : TEXTBOX_PHANTOM_FRAMES;
@@ -77,20 +81,40 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
         setFocused(false);
         return;
       }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setCursor((prev) => Math.max(0, prev - 1));
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setCursor((prev) => Math.min(activeValue.length, prev + 1));
+        return;
+      }
       if (e.key === "Backspace") {
         e.preventDefault();
-        setValues((prev) => ({
-          ...prev,
-          [variant]: prev[variant].slice(0, -1),
-        }));
+        if (activeCursor === 0) return;
+        setValues((prev) => {
+          const str = prev[variant];
+          return {
+            ...prev,
+            [variant]: str.slice(0, activeCursor - 1) + str.slice(activeCursor),
+          };
+        });
+        setCursor(activeCursor - 1);
         return;
       }
       if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
-        setValues((prev) => ({
-          ...prev,
-          [variant]: prev[variant] + e.key,
-        }));
+        setValues((prev) => {
+          const str = prev[variant];
+          return {
+            ...prev,
+            [variant]:
+              str.slice(0, activeCursor) + e.key + str.slice(activeCursor),
+          };
+        });
+        setCursor(activeCursor + 1);
       }
     }
 
@@ -108,16 +132,29 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("pointerdown", handlePointerDownOutside);
     };
-  }, [focused, variant]);
+  }, [focused, variant, activeValue.length, activeCursor]);
 
   useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
-    el.scrollLeft = el.scrollWidth;
-  }, [activeValue, focused, variant]);
+    if (focused && cursorRef.current) {
+      cursorRef.current.scrollIntoView({ block: "nearest", inline: "nearest" });
+    } else {
+      el.scrollLeft = Math.max(0, el.scrollWidth - el.clientWidth);
+    }
+  }, [activeValue, activeCursor, focused, variant]);
+
+  function handleFocusTextbox() {
+    setCursor(values[variant].length);
+    setFocused(true);
+  }
 
   function handleToggleVariant() {
-    setVariant((prev) => (prev === "portal" ? "phantom" : "portal"));
+    setVariant((prev) => {
+      const next = prev === "portal" ? "phantom" : "portal";
+      setCursor(values[next].length);
+      return next;
+    });
     setFrameIndex(0);
   }
 
@@ -140,10 +177,18 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
           <div
             ref={boxRef}
             className="textbox-portal__input"
-            onClick={() => setFocused(true)}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={handleFocusTextbox}
           >
-            <span>{activeValue}</span>
-            {focused && <span className="textbox-cursor" aria-hidden="true" />}
+            <span>{activeValue.slice(0, activeCursor)}</span>
+            {focused && (
+              <span
+                ref={cursorRef}
+                className="textbox-cursor"
+                aria-hidden="true"
+              />
+            )}
+            <span>{activeValue.slice(activeCursor)}</span>
           </div>
         </div>
         <img
@@ -151,6 +196,7 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
           src={activeArrow}
           alt=""
           draggable={false}
+          onMouseDown={(e) => e.preventDefault()}
           onClick={handleToggleVariant}
           style={{ pointerEvents: "auto", cursor: "pointer" }}
         />
