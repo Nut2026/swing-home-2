@@ -4,9 +4,17 @@ import portalTextbox2 from "../assets/images/textbox-portal/pixel-textbox-portal
 import portalTextbox3 from "../assets/images/textbox-portal/pixel-textbox-portal-3.svg";
 import portalTextbox4 from "../assets/images/textbox-portal/pixel-textbox-portal-4.svg";
 import portalTextbox5 from "../assets/images/textbox-portal/pixel-textbox-portal-5.svg";
+import phantomTextbox1 from "../assets/images/textbox-phantom/pixel-textbox-phantom-1.svg";
+import phantomTextbox2 from "../assets/images/textbox-phantom/pixel-textbox-phantom-2.svg";
+import phantomTextbox3 from "../assets/images/textbox-phantom/pixel-textbox-phantom-3.svg";
+import phantomTextbox4 from "../assets/images/textbox-phantom/pixel-textbox-phantom-4.svg";
+import phantomTextbox5 from "../assets/images/textbox-phantom/pixel-textbox-phantom-5.svg";
 import phantomArrow from "../assets/images/textbox-portal/pixel-arrow-phantom.svg";
+import portalArrow from "../assets/images/textbox-phantom/pixel-arrow-portal.svg";
 import { markTextboxDismissed } from "./dismissClickGuard";
 import "./textbox.css";
+
+type TextboxVariant = "portal" | "phantom";
 
 const TEXTBOX_PORTAL_FRAMES = [
   portalTextbox1,
@@ -18,6 +26,18 @@ const TEXTBOX_PORTAL_FRAMES = [
   portalTextbox3,
   portalTextbox2,
 ];
+
+const TEXTBOX_PHANTOM_FRAMES = [
+  phantomTextbox1,
+  phantomTextbox2,
+  phantomTextbox3,
+  phantomTextbox4,
+  phantomTextbox5,
+  phantomTextbox4,
+  phantomTextbox3,
+  phantomTextbox2,
+];
+
 const FRAME_DURATION_MS = 1000;
 
 interface TextboxLayerProps {
@@ -25,20 +45,29 @@ interface TextboxLayerProps {
 }
 
 export function TextboxLayer({ visible = true }: TextboxLayerProps) {
+  const [variant, setVariant] = useState<TextboxVariant>("portal");
   const [frameIndex, setFrameIndex] = useState(0);
   const [focused, setFocused] = useState(false);
-  const [value, setValue] = useState("");
+  const [values, setValues] = useState<Record<TextboxVariant, string>>({
+    portal: "",
+    phantom: "",
+  });
+  const activeValue = values[variant];
   const boxRef = useRef<HTMLDivElement | null>(null);
+
+  const activeFrames =
+    variant === "portal" ? TEXTBOX_PORTAL_FRAMES : TEXTBOX_PHANTOM_FRAMES;
+  const activeArrow = variant === "portal" ? phantomArrow : portalArrow;
 
   useEffect(() => {
     if (!visible) return;
 
     const intervalId = window.setInterval(() => {
-      setFrameIndex((prev) => (prev + 1) % TEXTBOX_PORTAL_FRAMES.length);
+      setFrameIndex((prev) => (prev + 1) % activeFrames.length);
     }, FRAME_DURATION_MS);
 
     return () => window.clearInterval(intervalId);
-  }, [visible]);
+  }, [visible, activeFrames.length]);
 
   useEffect(() => {
     if (!focused) return;
@@ -50,12 +79,18 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
       }
       if (e.key === "Backspace") {
         e.preventDefault();
-        setValue((prev) => prev.slice(0, -1));
+        setValues((prev) => ({
+          ...prev,
+          [variant]: prev[variant].slice(0, -1),
+        }));
         return;
       }
       if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
-        setValue((prev) => prev + e.key);
+        setValues((prev) => ({
+          ...prev,
+          [variant]: prev[variant] + e.key,
+        }));
       }
     }
 
@@ -73,17 +108,26 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("pointerdown", handlePointerDownOutside);
     };
-  }, [focused]);
+  }, [focused, variant]);
+
+  function handleToggleVariant() {
+    setVariant((prev) => (prev === "portal" ? "phantom" : "portal"));
+    setFrameIndex(0);
+  }
 
   if (!visible) return null;
 
   return (
     <div className="textbox-overlay">
       <div className="textbox-group">
-        <div className="textbox-portal">
+        <div
+          className={`textbox-portal ${
+            variant === "phantom" ? "textbox-portal--phantom" : ""
+          }`}
+        >
           <img
             className="textbox-portal__sprite"
-            src={TEXTBOX_PORTAL_FRAMES[frameIndex]}
+            src={activeFrames[frameIndex]}
             alt=""
             draggable={false}
           />
@@ -92,15 +136,17 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
             className="textbox-portal__input"
             onClick={() => setFocused(true)}
           >
-            <span>{value}</span>
+            <span>{activeValue}</span>
             {focused && <span className="textbox-cursor" aria-hidden="true" />}
           </div>
         </div>
         <img
           className="textbox-group__arrow"
-          src={phantomArrow}
+          src={activeArrow}
           alt=""
           draggable={false}
+          onClick={handleToggleVariant}
+          style={{ pointerEvents: "auto", cursor: "pointer" }}
         />
       </div>
     </div>

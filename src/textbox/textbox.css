@@ -28,6 +28,11 @@
   width: min(800px, 92vw);
   pointer-events: none;
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+  --textbox-ink: rgb(78, 27, 11);
+}
+
+.textbox-portal--phantom {
+  --textbox-ink: rgb(214, 218, 224);
 }
 
 .textbox-portal__sprite {
@@ -50,14 +55,15 @@
   font-size: clamp(1rem, 2vw, 2rem);
   line-height: 1.15;
   letter-spacing: 0.02em;
-  color: rgb(78, 27, 11);
+  color: var(--textbox-ink);
 }
 
 .textbox-group__arrow {
   display: block;
   width: clamp(56px, 10vw, 128px);
   height: auto;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
 }
 
@@ -66,7 +72,7 @@
   width: 10px;
   height: 1.15em;
   margin-left: 2px;
-  background-color: rgb(78, 27, 11);
+  background-color: var(--textbox-ink);
   animation: textbox-cursor-blink 1s steps(1, end) infinite;
 }
 
