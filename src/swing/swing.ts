@@ -58,9 +58,6 @@ export function startSwing(scene: SVGSVGElement): () => void {
   const WEB_DAMPING = 7;
   // -and releases when the web stretches past this length
   const BASE_REST_LENGTH = 170;
-  // how hard the dot can pull towards the anchor before releasing
-  // i.e., the dot cannot 'stick' to the ceilling
-  const MIN_ROPE_LENGTH = 28;
   // pixels per scaled second pulled in while swinging
   const REEL_SPEED = 30;
 
@@ -379,10 +376,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
       const dist = Math.hypot(dx, dy) || 1;
 
       anchor.ropeLength = Math.min(anchor.ropeLength, dist - 1);
-      anchor.ropeLength = Math.max(
-        MIN_ROPE_LENGTH,
-        anchor.ropeLength - REEL_SPEED * power * scaledDt
-      );
+      anchor.ropeLength = Math.max(0, anchor.ropeLength - REEL_SPEED * power * scaledDt);
 
       const nx = dx / dist;
       const ny = dy / dist;
@@ -393,7 +387,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
       hero.vx += nx * pull * scaledDt;
       hero.vy += ny * pull * scaledDt;
 
-      const arrived = dist <= MIN_ROPE_LENGTH + 4 && swingTime > 0.2;
+      const arrived = dist <= 4 && swingTime > 0.2;
       if (arrived || swingTime >= MAX_SWING_TIME) {
         state = "falling";
       }
