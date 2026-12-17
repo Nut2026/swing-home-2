@@ -51,6 +51,9 @@ const PLACEHOLDERS: Record<TextboxVariant, string[]> = {
     "Crawl around",
     "Only the wrists",
     "Is all this for a holiday party?",
+    "So long, kid",
+    "You know what's cooler than magic?",
+    "It didn't work!"
   ],
   phantom: ["Your project knows best", "Yes, there's only one hint!"],
 };
@@ -171,13 +174,19 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
     if (focused && cursorRef.current) {
       cursorRef.current.scrollIntoView({ block: "nearest", inline: "nearest" });
     } else {
-      el.scrollLeft = Math.max(0, el.scrollWidth - el.clientWidth);
+      el.scrollLeft = 0;
     }
   }, [activeValue, activeCursor, focused, variant]);
 
   function handleFocusTextbox() {
     setCursor(values[variant].length);
     setFocused(true);
+    requestAnimationFrame(() => {
+      const el = boxRef.current;
+      if (el) {
+        el.scrollLeft = Math.max(0, el.scrollWidth - el.clientWidth);
+      }
+    });
   }
 
   function handleToggleVariant() {
