@@ -40,7 +40,27 @@ const FRAMES: Record<TextboxVariant, string[]> = {
   ),
 };
 
+const PLACEHOLDERS: Record<TextboxVariant, string[]> = {
+  portal: [
+    "What is this, a birthday party?",
+    "Dungeons and Dragons",
+    "This is why I never had kids",
+    "You're not Peter Parker",
+    "No, not really",
+    "You should talk to your physician",
+    "Crawl around",
+    "Only the wrists",
+    "Is all this for a holiday party?",
+  ],
+  phantom: ["Your project knows best", "Yes, there's only one hint!"],
+};
+
 const FRAME_DURATION_MS = 1000;
+
+function pickRandomIndex(length: number): number {
+  if (length <= 1) return 0;
+  return Math.floor(Math.random() * length);
+}
 
 interface TextboxLayerProps {
   visible?: boolean;
@@ -55,9 +75,19 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
     phantom: "",
   });
   const [cursor, setCursor] = useState(0);
+  const [placeholderIndices, setPlaceholderIndices] = useState<
+    Record<TextboxVariant, number>
+  >({
+    portal: 0,
+    phantom: 0,
+  });
 
   const activeValue = values[variant];
   const activeCursor = Math.min(cursor, activeValue.length);
+  const variantPlaceholders = PLACEHOLDERS[variant];
+  const activePlaceholder =
+    variantPlaceholders[placeholderIndices[variant] % variantPlaceholders.length] ??
+    "";
   const boxRef = useRef<HTMLDivElement | null>(null);
   const cursorRef = useRef<HTMLSpanElement | null>(null);
 
@@ -151,11 +181,13 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
   }
 
   function handleToggleVariant() {
-    setVariant((prev) => {
-      const next = prev === "portal" ? "phantom" : "portal";
-      setCursor(values[next].length);
-      return next;
-    });
+    const next: TextboxVariant = variant === "portal" ? "phantom" : "portal";
+    setVariant(next);
+    setCursor(values[next].length);
+    setPlaceholderIndices((prev) => ({
+      ...prev,
+      [next]: pickRandomIndex(PLACEHOLDERS[next].length),
+    }));
     setFrameIndex(0);
   }
 
@@ -181,15 +213,30 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
             onMouseDown={(e) => e.preventDefault()}
             onClick={handleFocusTextbox}
           >
-            <span>{activeValue.slice(0, activeCursor)}</span>
-            {focused && (
-              <span
-                ref={cursorRef}
-                className="textbox-cursor"
-                aria-hidden="true"
-              />
+            {activeValue.length === 0 ? (
+              <>
+                {focused && (
+                  <span
+                    ref={cursorRef}
+                    className="textbox-cursor"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="textbox-placeholder">{activePlaceholder}</span>
+              </>
+            ) : (
+              <>
+                <span>{activeValue.slice(0, activeCursor)}</span>
+                {focused && (
+                  <span
+                    ref={cursorRef}
+                    className="textbox-cursor"
+                    aria-hidden="true"
+                  />
+                )}
+                <span>{activeValue.slice(activeCursor)}</span>
+              </>
             )}
-            <span>{activeValue.slice(activeCursor)}</span>
           </div>
         </div>
         <img

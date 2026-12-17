@@ -33,10 +33,12 @@
   -webkit-user-select: none;
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
   --textbox-ink: rgb(78, 27, 11);
+  --textbox-placeholder: rgba(78, 27, 11, 0.45);
 }
 
 .textbox-portal--phantom {
   --textbox-ink: rgb(214, 218, 224);
+  --textbox-placeholder: rgb(47, 48, 50);
 }
 
 .textbox-portal__sprite {
@@ -70,6 +72,12 @@
 .textbox-portal__input > span:first-child {
   flex-shrink: 0;
   white-space: pre;
+}
+
+.textbox-placeholder {
+  flex-shrink: 0;
+  white-space: pre;
+  color: var(--textbox-placeholder);
 }
 
 .textbox-cursor {
