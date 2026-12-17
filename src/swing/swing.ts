@@ -8,7 +8,7 @@ Swing again.
 
 "use strict";
 
-type SwingState = "falling" | "shooting" | "swinging";
+type SwingState = "falling" | "shooting" | "swinging" | "pulling";
 
 export function startSwing(scene: SVGSVGElement): () => void {
   function requireElement<T extends Element>(
@@ -58,6 +58,9 @@ export function startSwing(scene: SVGSVGElement): () => void {
   const WEB_DAMPING = 7;
   // -and releases when the web stretches past this length
   const BASE_REST_LENGTH = 170;
+  // how hard the dot can pull towards the anchor before releasing
+  // i.e., the dot cannot 'stick' to the ceilling
+  const MIN_ROPE_LENGTH = 28;
   // pixels per scaled second pulled in while swinging
   const REEL_SPEED = 30;
 
@@ -273,7 +276,15 @@ export function startSwing(scene: SVGSVGElement): () => void {
       if (anchor.shootProgress >= 1) {
         anchor.shootProgress = 1;
         swingTime = 0;
-        state = "swinging";
+  
+        const dist = Math.hypot(anchor.x - hero.x, anchor.y - hero.y);
+        // decide whether hero will swing or pull
+        const nearRoof = hero.y < 130;
+        const nearAnchor = dist < BASE_REST_LENGTH * 0.8;
+        const rightBeneathAnchor = Math.abs(hero.x - anchor.x) < 40;
+        const slow = Math.hypot(hero.vx, hero.vy) < 120;
+
+        state = nearRoof || nearAnchor || rightBeneathAnchor || slow ? "pulling" : "swinging";
       }
     } else if (state === "swinging") {
       swingTime += scaledDt;
@@ -282,11 +293,6 @@ export function startSwing(scene: SVGSVGElement): () => void {
         // stays swinging (*scaledDt), the more momentum it builds
         power = Math.min(2.2, power + 0.65 * scaledDt);
       }
-
-      anchor.ropeLength = Math.max(
-        70,
-        anchor.ropeLength - REEL_SPEED * power * scaledDt
-      );
 
       const dx = anchor.x - hero.x;
       const dy = anchor.y - hero.y;
@@ -323,6 +329,32 @@ export function startSwing(scene: SVGSVGElement): () => void {
           waitingForBreak = false;
         }
 
+        state = "falling";
+      }
+    } else if (state === "pulling") {
+      swingTime += scaledDt;
+
+      const dx = anchor.x - hero.x;
+      const dy = anchor.y - hero.y;
+      const dist = Math.hypot(dx, dy) || 1;
+
+      anchor.ropeLength = Math.min(anchor.ropeLength, dist - 1);
+      anchor.ropeLength = Math.max(
+        MIN_ROPE_LENGTH,
+        anchor.ropeLength - REEL_SPEED * power * scaledDt
+      );
+
+      const nx = dx / dist;
+      const ny = dy / dist;
+      const alongVel = hero.vx * nx + hero.vy * ny;
+      const stretch = Math.max(0, dist - anchor.ropeLength);
+      const pull = stretch * WEB_STIFFNESS * power - alongVel * WEB_DAMPING;
+
+      hero.vx += nx * pull * scaledDt;
+      hero.vy += ny * pull * scaledDt;
+
+      const arrived = dist <= MIN_ROPE_LENGTH + 4 && swingTime > 0.2;
+      if (arrived || swingTime >= MAX_SWING_TIME) {
         state = "falling";
       }
     }
@@ -374,8 +406,8 @@ export function startSwing(scene: SVGSVGElement): () => void {
     heroDot.setAttribute("x", String(hero.x - 10));
     heroDot.setAttribute("y", String(hero.y - 10));
 
-    if (state === "shooting" || state === "swinging") {
-      const t = state === "swinging" ? 1 : anchor.shootProgress;
+    if (state === "shooting" || state === "swinging" || state === "pulling") {
+      const t = state === "shooting" ? anchor.shootProgress : 1;
       const tipX = hero.x + (anchor.x - hero.x) * t;
       const tipY = hero.y + (anchor.y - hero.y) * t;
 
