@@ -75,6 +75,10 @@ export function startSwing(scene: SVGSVGElement): () => void {
   // the lower the slower
   const BREAK_MOMENTUM_KEEP = 0.85;
 
+  // hauling force of the 'winch' - i.e. the anchor
+  // so the dot can pull and win over gravity even when stationary
+  const BASE_WINCH = GRAVITY * 1.2;
+
   // how much web tension is required to break a block
   // when dot and block's in contact
   const BREAK_TENSION_THRESHOLD = 500;
@@ -382,7 +386,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
       const ny = dy / dist;
       const alongVel = hero.vx * nx + hero.vy * ny;
       const stretch = Math.max(0, dist - anchor.ropeLength);
-      const pull = stretch * WEB_STIFFNESS * power - alongVel * WEB_DAMPING;
+      const pull = (stretch * WEB_STIFFNESS + BASE_WINCH) * power - alongVel * WEB_DAMPING;
 
       hero.vx += nx * pull * scaledDt;
       hero.vy += ny * pull * scaledDt;
