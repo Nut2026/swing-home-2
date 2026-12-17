@@ -78,6 +78,13 @@ export function startSwing(scene: SVGSVGElement): () => void {
   // the lower the slower
   const BREAK_MOMENTUM_KEEP = 0.85;
 
+  // how much web tension is required to break a block
+  // when dot and block's in contact
+  const BREAK_TENSION_THRESHOLD = 500;
+  const BREAK_TENSION_TIME = 0.4;
+  // how closely the pull must aim into the block
+  const BREAK_TENSION_ALIGNMENT = 0.5;
+
   const STUCK_X_TOLERANCE = 20;
   const STUCK_Y_TOLERANCE = 20;
   // number of times hero shoots
@@ -135,13 +142,14 @@ export function startSwing(scene: SVGSVGElement): () => void {
     el.style.fill = "";
     el.setAttribute("fill", "#D8F3FF");
     el.removeAttribute("data-active");
+    delete el.dataset.tension;
     waitingForBreak = false;
     stuckShootStreak = 0;
     power = Math.max(1, power - 0.35);
   }
 
   // crash (in the near future decide whether to refactor to crash.ts)
-  function collideWithActiveSquares() {
+  function collideWithActiveSquares(dt: number) {
     const mosaicSvg = document.querySelector<SVGSVGElement>(".obstacle-mosaic svg");
     if (!mosaicSvg) return;
 
@@ -149,6 +157,20 @@ export function startSwing(scene: SVGSVGElement): () => void {
       '[data-active="true"]'
     );
     const effectiveBreakThreshold = BREAK_SPEED_THRESHOLD / power;
+
+    const webActive = state === "swinging" || state === "pulling";
+    let webTension = 0;
+    let webDirX = 0;
+    let webDirY = 0;
+    if (webActive) {
+      const wdx = anchor.x - hero.x;
+      const wdy = anchor.y - hero.y;
+      const wdist = Math.hypot(wdx, wdy) || 1;
+      const stretch = Math.max(0, wdist - anchor.ropeLength);
+      webTension = stretch * WEB_STIFFNESS * power;
+      webDirX = wdx / wdist;
+      webDirY = wdy / wdist;
+    }
 
     for (const el of activeEls) {
       const box = el.getBoundingClientRect();
@@ -162,6 +184,24 @@ export function startSwing(scene: SVGSVGElement): () => void {
       const distSq = dx * dx + dy * dy;
 
       if (distSq < 10 * 10) {
+        // does the web pull into this block, and hard enough, for long enough?
+        const toBlockX = closestX - hero.x;
+        const toBlockY = closestY - hero.y;
+        const toBlockLen = Math.hypot(toBlockX, toBlockY) || 1;
+        const alignment =
+          (webDirX * toBlockX + webDirY * toBlockY) / toBlockLen;
+
+        if (webTension >= BREAK_TENSION_THRESHOLD && alignment > BREAK_TENSION_ALIGNMENT) {
+          const held = Number(el.dataset.tension ?? 0) + dt;
+          if (held >= BREAK_TENSION_TIME) {
+            clearActiveSquare(el);
+            continue;
+          }
+          el.dataset.tension = String(held);
+        } else {
+          el.dataset.tension = "0";
+        }
+
         const overlapLeft = Math.abs(hero.x + 10 - box.left);
         const overlapRight = Math.abs(box.right - (hero.x - 10));
         const overlapTop = Math.abs(hero.y + 10 - box.top);
@@ -247,7 +287,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
       hero.vy = -Math.abs(hero.vy) * 0.45;
     }
 
-    collideWithActiveSquares();
+    collideWithActiveSquares(scaledDt);
 
     if (onGround) {
       const groundDamping = Math.max(0, 1 - GROUND_FRICTION * scaledDt);
@@ -276,7 +316,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
       if (anchor.shootProgress >= 1) {
         anchor.shootProgress = 1;
         swingTime = 0;
-  
+
         const dist = Math.hypot(anchor.x - hero.x, anchor.y - hero.y);
         // decide whether hero will swing or pull
         const nearRoof = hero.y < 130;
