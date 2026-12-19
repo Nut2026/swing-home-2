@@ -92,6 +92,14 @@ export function startSwing(scene: SVGSVGElement): () => void {
   // before understanding it's stuck
   const STUCK_SHOOT_TOLERANCE = 3;
 
+  const VERTICAL_STUCK_TOLERANCE = 12;
+  const VERTICAL_STUCK_STREAK_LIMIT = 3;
+  // gained pull height that will be converted to downward slam speed
+  const SLAM_FORCE_PER_PIXEL = 8;
+  // never slam softer than this, so blocks that are completely trapped
+  // still break - e.g., trapped off-screen.
+  const MIN_SLAM_SPEED = 350;
+
   const POWER_DECAY_PER_SHOOT = 0.12;
 
   const hero = {
@@ -139,6 +147,12 @@ export function startSwing(scene: SVGSVGElement): () => void {
   let waitingForBreak = false;
   let power = 1;
 
+  let lastStuckY: number | null = null;
+  let verticalStuckStreak = 0;
+  let slamPending = false;
+  let slamPrimed = false;
+  let slamRiseStartY = 0;
+
   function clearActiveSquare(el: SVGGraphicsElement) {
     el.style.fill = "";
     el.setAttribute("fill", "#D8F3FF");
@@ -147,6 +161,39 @@ export function startSwing(scene: SVGSVGElement): () => void {
     waitingForBreak = false;
     stuckShootStreak = 0;
     power = Math.max(1, power - 0.35);
+  }
+
+  function noteStuckCycle() {
+    const withinX = Math.abs(hero.x - beforeShootX) <= STUCK_X_TOLERANCE;
+    const withinY = Math.abs(hero.y - beforeShootY) <= STUCK_Y_TOLERANCE;
+
+    if (withinX || withinY) {
+      stuckShootStreak += 1;
+      if (stuckShootStreak >= STUCK_SHOOT_TOLERANCE) {
+        waitingForBreak = true;
+      }
+
+      if (
+        lastStuckY !== null &&
+        Math.abs(hero.y - lastStuckY) <= VERTICAL_STUCK_TOLERANCE
+      ) {
+        verticalStuckStreak += 1;
+      } else {
+        verticalStuckStreak = 0;
+      }
+      lastStuckY = hero.y;
+
+      if (verticalStuckStreak >= VERTICAL_STUCK_STREAK_LIMIT) {
+        slamPending = true;
+        verticalStuckStreak = 0;
+        waitingForBreak = true;
+      }
+    } else {
+      stuckShootStreak = 0;
+      waitingForBreak = false;
+      verticalStuckStreak = 0;
+      lastStuckY = null;
+    }
   }
 
   // crash (in the near future decide whether to refactor to crash.ts)
@@ -309,6 +356,15 @@ export function startSwing(scene: SVGSVGElement): () => void {
           power = Math.max(1, power - POWER_DECAY_PER_SHOOT);
         }
         pickAnchor();
+        if (slamPending) {
+          anchor.x = Math.min(width - 24, Math.max(24, hero.x));
+          anchor.y = 0;
+          anchor.shootProgress = 0;
+          anchor.ropeLength = Math.max(
+            90,
+            Math.min(BASE_REST_LENGTH, hero.y)
+          );
+        }
         fallingTime = 0;
         state = "shooting";
       }
@@ -318,14 +374,19 @@ export function startSwing(scene: SVGSVGElement): () => void {
         anchor.shootProgress = 1;
         swingTime = 0;
 
-        const dist = Math.hypot(anchor.x - hero.x, anchor.y - hero.y);
-        // decide whether hero will swing or pull
-        const nearRoof = hero.y < 130;
-        const nearAnchor = dist < BASE_REST_LENGTH * 0.8;
-        const rightBeneathAnchor = Math.abs(hero.x - anchor.x) < 40;
-        const slow = Math.hypot(hero.vx, hero.vy) < 120;
+        if (slamPending) {
+          slamPrimed = true;
+          slamRiseStartY = hero.y;
+          state = "pulling";
+        } else {
+          const dist = Math.hypot(anchor.x - hero.x, anchor.y - hero.y);
+          const nearRoof = hero.y < 130;
+          const nearAnchor = dist < BASE_REST_LENGTH * 0.8;
+          const rightBeneathAnchor = Math.abs(hero.x - anchor.x) < 40;
+          const slow = Math.hypot(hero.vx, hero.vy) < 120;
 
-        state = nearRoof || nearAnchor || rightBeneathAnchor || slow ? "pulling" : "swinging";
+          state = nearRoof || nearAnchor || rightBeneathAnchor || slow ? "pulling" : "swinging";
+        }
       }
     } else if (state === "swinging") {
       swingTime += scaledDt;
@@ -357,19 +418,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
       const releasedByTimeout = swingTime >= MAX_SWING_TIME;
 
       if (releasedOnUpswing || releasedByTimeout) {
-        const withinX = Math.abs(hero.x - beforeShootX) <= STUCK_X_TOLERANCE;
-        const withinY = Math.abs(hero.y - beforeShootY) <= STUCK_Y_TOLERANCE;
-
-        if (withinX || withinY) {
-          stuckShootStreak += 1;
-          if (stuckShootStreak >= STUCK_SHOOT_TOLERANCE) {
-            waitingForBreak = true;
-          }
-        } else {
-          stuckShootStreak = 0;
-          waitingForBreak = false;
-        }
-
+        noteStuckCycle();
         state = "falling";
       }
     } else if (state === "pulling") {
@@ -393,6 +442,16 @@ export function startSwing(scene: SVGSVGElement): () => void {
 
       const arrived = dist <= 4 && swingTime > 0.2;
       if (arrived || swingTime >= MAX_SWING_TIME) {
+        if (slamPrimed) {
+          const climbed = Math.max(0, slamRiseStartY - hero.y);
+          const slamSpeed = Math.max(MIN_SLAM_SPEED, climbed * SLAM_FORCE_PER_PIXEL);
+          hero.vy = Math.max(hero.vy, slamSpeed);
+          power = Math.min(2.2, power + 0.6);
+          slamPrimed = false;
+          slamPending = false;
+        } else {
+          noteStuckCycle();
+        }
         state = "falling";
       }
     }
