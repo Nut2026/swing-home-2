@@ -14,6 +14,7 @@ import portalArrow from "../assets/images/textbox-phantom/pixel-arrow-portal.svg
 import portalEgg from "../assets/images/textbox-portal/pixel-e2egg-portal.svg";
 import phantomEgg from "../assets/images/textbox-phantom/pixel-e2egg-phantom.svg";
 import { markTextboxDismissed } from "./dismissClickGuard";
+import { isPortalWord } from "../e2egg";
 import "./textbox.css";
 
 type TextboxVariant = "portal" | "phantom";
@@ -69,9 +70,10 @@ function pickRandomIndex(length: number): number {
 
 interface TextboxLayerProps {
   visible?: boolean;
+  onPortalUnlock?: () => void;
 }
 
-export function TextboxLayer({ visible = true }: TextboxLayerProps) {
+export function TextboxLayer({ visible = true, onPortalUnlock }: TextboxLayerProps) {
   const [variant, setVariant] = useState<TextboxVariant>("portal");
   const [frameIndex, setFrameIndex] = useState(0);
   const [focused, setFocused] = useState(false);
@@ -141,6 +143,15 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
         setCursor(activeCursor - 1);
         return;
       }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (variant === "portal") {
+          void isPortalWord(activeValue).then((ok) => {
+            if (ok) onPortalUnlock?.();
+          });
+        }
+        return;
+      }
       if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
         setValues((prev) => {
@@ -169,7 +180,7 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("pointerdown", handlePointerDownOutside);
     };
-  }, [focused, variant, activeValue.length, activeCursor]);
+  }, [focused, variant, activeValue, activeCursor, onPortalUnlock]);
 
   useEffect(() => {
     const el = boxRef.current;

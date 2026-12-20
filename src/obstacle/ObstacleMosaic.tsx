@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import rawMosaicSvg from '../assets/images/pixel-mosaic.svg?raw';
+import rawMosaicE2eggSvg from "../assets/images/pixel-mosaic-e2egg.svg?raw";
 import { consumeTextboxDismissed } from '../textbox/dismissClickGuard';
 import './obstacle.css';
 
@@ -34,9 +35,13 @@ function prepareSvgMarkup(svgString: string): string {
   return svg.outerHTML;
 }
 
-export function ObstacleMosaic() {
+interface ObstacleMosaicProps {
+  unlocked?: boolean;
+}
+
+export function ObstacleMosaic({ unlocked = false }: ObstacleMosaicProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const preparedSvg = useMemo(() => prepareSvgMarkup(rawMosaicSvg), []);
+  const preparedSvg = useMemo(() => prepareSvgMarkup(unlocked ? rawMosaicE2eggSvg : rawMosaicSvg), [unlocked]);
 
   useEffect(() => {
     const svg = containerRef.current?.querySelector('svg');
@@ -82,7 +87,7 @@ export function ObstacleMosaic() {
 
     svg.addEventListener('click', handleClick);
     return () => svg.removeEventListener('click', handleClick);
-  }, []);
+  }, [preparedSvg]);
 
   return (
     <div
