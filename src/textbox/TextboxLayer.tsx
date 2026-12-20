@@ -11,6 +11,8 @@ import phantomTextbox4 from "../assets/images/textbox-phantom/pixel-textbox-phan
 import phantomTextbox5 from "../assets/images/textbox-phantom/pixel-textbox-phantom-5.svg";
 import phantomArrow from "../assets/images/textbox-portal/pixel-arrow-phantom.svg";
 import portalArrow from "../assets/images/textbox-phantom/pixel-arrow-portal.svg";
+import portalEgg from "../assets/images/textbox-portal/pixel-e2egg-portal.svg";
+import phantomEgg from "../assets/images/textbox-phantom/pixel-e2egg-phantom.svg";
 import { markTextboxDismissed } from "./dismissClickGuard";
 import "./textbox.css";
 
@@ -96,6 +98,7 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
 
   const activeFrames = FRAMES[variant];
   const activeArrow = variant === "portal" ? phantomArrow : portalArrow;
+  const activeEgg = variant === "portal" ? portalEgg : phantomEgg;
 
   useEffect(() => {
     if (!visible) return;
@@ -248,15 +251,24 @@ export function TextboxLayer({ visible = true }: TextboxLayerProps) {
             )}
           </div>
         </div>
-        <img
-          className="textbox-group__arrow"
-          src={activeArrow}
-          alt=""
-          draggable={false}
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={handleToggleVariant}
-          style={{ pointerEvents: "auto", cursor: "pointer" }}
-        />
+        <div className="textbox-group__buttons">
+          <img
+            className="textbox-group__arrow"
+            src={activeArrow}
+            alt=""
+            draggable={false}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={handleToggleVariant}
+            style={{ pointerEvents: "auto", cursor: "pointer" }}
+          />
+          <img
+            className="textbox-group__egg"
+            src={activeEgg}
+            alt=""
+            draggable={false}
+            aria-hidden="true"
+          />
+        </div>
       </div>
     </div>
   );

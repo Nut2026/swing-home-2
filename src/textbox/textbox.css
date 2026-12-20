@@ -101,6 +101,14 @@
   }
 }
 
+.textbox-group__buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 24px);
+  pointer-events: none;
+}
+
 .textbox-group__arrow {
   display: block;
   width: clamp(56px, 10vw, 128px);
@@ -109,5 +117,16 @@
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+}
+
+.textbox-group__egg {
+  display: block;
+  width: clamp(56px, 10vw, 128px);
+  height: auto;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  image-rendering: pixelated;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
 }
