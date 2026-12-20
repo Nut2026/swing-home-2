@@ -2,8 +2,13 @@ import { useEffect, useRef } from 'react'
 import './swing.css'
 import { startSwing } from './swing'
 import pixelHero from '../assets/images/pixel-hero.svg'
+import pixelHeroEgg from '../assets/images/pixel-hero-e2egg.svg'
 
-export default function SpideyLayer() {
+interface SwingLayerProps {
+  unlocked?: boolean
+}
+
+export default function HeroLayer({ unlocked = false }: SwingLayerProps) {
   const sceneRef = useRef<SVGSVGElement>(null)
 
   useEffect(() => {
@@ -15,7 +20,7 @@ export default function SpideyLayer() {
   return (
     <svg ref={sceneRef} id="scene">
       <path id="web" fill="none" />
-      <image id="hero" href={pixelHero}/>
+      <image id="hero" href={unlocked ? pixelHeroEgg : pixelHero} />
     </svg>
   )
 }

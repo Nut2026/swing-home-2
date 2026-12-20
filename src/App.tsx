@@ -5,12 +5,16 @@ import { TextboxLayer } from "./textbox/TextboxLayer";
 
 export default function App() {
   const [portalUnlocked, setPortalUnlocked] = useState(false);
+  const [phantomUnlocked, setPhantomUnlocked] = useState(false);
 
   return (
     <main className="app">
-      <SwingLayer />
+      <SwingLayer unlocked={phantomUnlocked} />
       <ObstacleMosaic unlocked={portalUnlocked} />
-      <TextboxLayer onPortalUnlock={() => setPortalUnlocked(true)} />
+      <TextboxLayer
+        onPortalUnlock={() => setPortalUnlocked(true)}
+        onPhantomUnlock={() => setPhantomUnlocked(true)}
+      />
     </main>
   );
 }
