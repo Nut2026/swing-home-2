@@ -15,7 +15,9 @@ export default function App() {
         portalUnlocked={portalUnlocked}
         onPortalUnlock={() => setPortalUnlocked(true)}
         onPortalLock={() => setPortalUnlocked(false)}
+        phantomUnlocked={phantomUnlocked}
         onPhantomUnlock={() => setPhantomUnlocked(true)}
+        onPhantomLock={() => setPhantomUnlocked(false)}
       />
     </main>
   );

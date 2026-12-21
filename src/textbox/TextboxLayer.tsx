@@ -14,6 +14,7 @@ import portalArrow from "../assets/images/textbox-phantom/pixel-arrow-portal.svg
 import portalEgg from "../assets/images/textbox-portal/pixel-e2egg-portal.svg";
 import portalEggOpen from "../assets/images/textbox-portal/pixel-e2egg-portal-open.svg";
 import phantomEgg from "../assets/images/textbox-phantom/pixel-e2egg-phantom.svg";
+import phantomEggOpen from "../assets/images/textbox-phantom/pixel-e2egg-phantom-open.svg";
 import { markTextboxDismissed } from "./dismissClickGuard";
 import { isPortalWord, isPhantomWord } from "../e2egg";
 import "./textbox.css";
@@ -74,10 +75,12 @@ interface TextboxLayerProps {
   portalUnlocked?: boolean;
   onPortalUnlock?: () => void;
   onPortalLock?: () => void;
+  phantomUnlocked?: boolean;
   onPhantomUnlock?: () => void;
+  onPhantomLock?: () => void;
 }
 
-export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUnlock, onPortalLock, onPhantomUnlock,
+export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUnlock, onPortalLock, phantomUnlocked = false, onPhantomUnlock, onPhantomLock,
 }: TextboxLayerProps) {
   const [variant, setVariant] = useState<TextboxVariant>("portal");
   const [frameIndex, setFrameIndex] = useState(0);
@@ -110,7 +113,9 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
       ? portalUnlocked
         ? portalEggOpen
         : portalEgg
-      : phantomEgg;
+      : phantomUnlocked
+        ? phantomEggOpen
+        : phantomEgg;
 
   useEffect(() => {
     if (!visible) return;
@@ -229,15 +234,25 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
   }
 
   function handleEggClick() {
-    if (variant !== "portal") return;
+    if (variant === "portal") {
+      if (portalUnlocked) {
+        onPortalLock?.();
+        return;
+      }
 
-    if (portalUnlocked) {
-      onPortalLock?.();
+      void isPortalWord(activeValue).then((ok) => {
+        if (ok) onPortalUnlock?.();
+      });
       return;
     }
 
-    void isPortalWord(activeValue).then((ok) => {
-      if (ok) onPortalUnlock?.();
+    if (phantomUnlocked) {
+      onPhantomLock?.();
+      return;
+    }
+
+    void isPhantomWord(activeValue).then((ok) => {
+      if (ok) onPhantomUnlock?.();
     });
   }
 
