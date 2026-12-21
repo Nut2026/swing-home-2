@@ -12,6 +12,7 @@ import phantomTextbox5 from "../assets/images/textbox-phantom/pixel-textbox-phan
 import phantomArrow from "../assets/images/textbox-portal/pixel-arrow-phantom.svg";
 import portalArrow from "../assets/images/textbox-phantom/pixel-arrow-portal.svg";
 import portalEgg from "../assets/images/textbox-portal/pixel-e2egg-portal.svg";
+import portalEggOpen from "../assets/images/textbox-portal/pixel-e2egg-portal-open.svg";
 import phantomEgg from "../assets/images/textbox-phantom/pixel-e2egg-phantom.svg";
 import { markTextboxDismissed } from "./dismissClickGuard";
 import { isPortalWord, isPhantomWord } from "../e2egg";
@@ -70,11 +71,13 @@ function pickRandomIndex(length: number): number {
 
 interface TextboxLayerProps {
   visible?: boolean;
+  portalUnlocked?: boolean;
   onPortalUnlock?: () => void;
+  onPortalLock?: () => void;
   onPhantomUnlock?: () => void;
 }
 
-export function TextboxLayer({visible = true, onPortalUnlock, onPhantomUnlock,
+export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUnlock, onPortalLock, onPhantomUnlock,
 }: TextboxLayerProps) {
   const [variant, setVariant] = useState<TextboxVariant>("portal");
   const [frameIndex, setFrameIndex] = useState(0);
@@ -102,7 +105,12 @@ export function TextboxLayer({visible = true, onPortalUnlock, onPhantomUnlock,
 
   const activeFrames = FRAMES[variant];
   const activeArrow = variant === "portal" ? phantomArrow : portalArrow;
-  const activeEgg = variant === "portal" ? portalEgg : phantomEgg;
+  const activeEgg =
+    variant === "portal"
+      ? portalUnlocked
+        ? portalEggOpen
+        : portalEgg
+      : phantomEgg;
 
   useEffect(() => {
     if (!visible) return;
@@ -220,6 +228,19 @@ export function TextboxLayer({visible = true, onPortalUnlock, onPhantomUnlock,
     setFrameIndex(0);
   }
 
+  function handleEggClick() {
+    if (variant !== "portal") return;
+
+    if (portalUnlocked) {
+      onPortalLock?.();
+      return;
+    }
+
+    void isPortalWord(activeValue).then((ok) => {
+      if (ok) onPortalUnlock?.();
+    });
+  }
+
   if (!visible) return null;
 
   return (
@@ -283,7 +304,10 @@ export function TextboxLayer({visible = true, onPortalUnlock, onPhantomUnlock,
             src={activeEgg}
             alt=""
             draggable={false}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={handleEggClick}
             aria-hidden="true"
+            style={{ pointerEvents: "auto", cursor: "pointer" }}
           />
         </div>
       </div>

@@ -12,7 +12,9 @@ export default function App() {
       <SwingLayer unlocked={phantomUnlocked} />
       <ObstacleMosaic unlocked={portalUnlocked} />
       <TextboxLayer
+        portalUnlocked={portalUnlocked}
         onPortalUnlock={() => setPortalUnlocked(true)}
+        onPortalLock={() => setPortalUnlocked(false)}
         onPhantomUnlock={() => setPhantomUnlocked(true)}
       />
     </main>
