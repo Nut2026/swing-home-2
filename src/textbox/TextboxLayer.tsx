@@ -70,6 +70,10 @@ function pickRandomIndex(length: number): number {
   return Math.floor(Math.random() * length);
 }
 
+function normalisePhantomGuess(guess: string): string {
+  return guess.replace(/[^\p{L}]/gu, "").toLowerCase();
+}
+
 interface TextboxLayerProps {
   visible?: boolean;
   portalUnlocked?: boolean;
@@ -165,7 +169,7 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
             if (ok) onPortalUnlock?.();
           });
         } else {
-          void isPhantomWord(activeValue).then((ok) => {
+          void isPhantomWord(normalisePhantomGuess(activeValue)).then((ok) => {
             if (ok) onPhantomUnlock?.();
           });
         }
@@ -251,7 +255,7 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
       return;
     }
 
-    void isPhantomWord(activeValue).then((ok) => {
+    void isPhantomWord(normalisePhantomGuess(activeValue)).then((ok) => {
       if (ok) onPhantomUnlock?.();
     });
   }
