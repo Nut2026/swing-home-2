@@ -11,6 +11,11 @@ type OriginalFill = {
   attrFill: string | null;
 };
 
+type SquareMemory = {
+  active: Map<number, string>;
+  broken: Set<number>;
+};
+
 function prepareSvgMarkup(svgString: string): string {
   const parser = new DOMParser();
   const doc = parser.parseFromString(svgString, 'image/svg+xml');
@@ -41,22 +46,42 @@ interface ObstacleMosaicProps {
 
 export function ObstacleMosaic({ unlocked = false }: ObstacleMosaicProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const memoryRef = useRef<Record<string, SquareMemory>>({});
   const preparedSvg = useMemo(() => prepareSvgMarkup(unlocked ? rawMosaicE2eggSvg : rawMosaicSvg), [unlocked]);
 
   useEffect(() => {
     const svg = containerRef.current?.querySelector('svg');
     if (!svg) return;
 
+    const backgroundKey = unlocked ? 'e2egg' : 'normal';
+    const memory = memoryRef.current[backgroundKey] ?? {
+      active: new Map<number, string>(),
+      broken: new Set<number>(),
+    };
+    memoryRef.current[backgroundKey] = memory;
+
     const originalFills = new WeakMap<SVGGraphicsElement, OriginalFill>();
     const activeSquares = new WeakSet<SVGGraphicsElement>();
-    const squares = svg.querySelectorAll<SVGGraphicsElement>('rect, path');
+    const squares = Array.from(svg.querySelectorAll<SVGGraphicsElement>('rect, path'));
 
-    squares.forEach((square) => {
+    squares.forEach((square, index) => {
       square.style.cursor = 'pointer';
       originalFills.set(square, {
         styleFill: square.style.fill,
         attrFill: square.getAttribute('fill'),
       });
+
+      const savedColour = memory.active.get(index);
+      if (savedColour) {
+        square.style.fill = savedColour;
+        square.setAttribute('fill', savedColour);
+        square.setAttribute('data-active', 'true');
+        activeSquares.add(square);
+      }
+
+      if (memory.broken.has(index)) {
+        square.setAttribute('data-broken', 'true');
+      }
     });
 
     const handleClick = (event: MouseEvent) => {
@@ -65,6 +90,9 @@ export function ObstacleMosaic({ unlocked = false }: ObstacleMosaicProps) {
       const target = event.target as Element | null;
       const square = target?.closest<SVGGraphicsElement>('rect, path');
       if (!square || !svg.contains(square)) return;
+
+      const index = squares.indexOf(square);
+      if (index === -1) return;
 
       if (activeSquares.has(square)) {
         const initial = originalFills.get(square);
@@ -76,18 +104,20 @@ export function ObstacleMosaic({ unlocked = false }: ObstacleMosaicProps) {
         }
         square.removeAttribute('data-active');
         activeSquares.delete(square);
+        memory.active.delete(index);
       } else {
         const randomColor = COLOURS[Math.floor(Math.random() * COLOURS.length)];
         square.style.fill = randomColor;
         square.setAttribute('fill', randomColor);
         square.setAttribute('data-active', 'true');
         activeSquares.add(square);
+        memory.active.set(index, randomColor);
       }
     };
 
     svg.addEventListener('click', handleClick);
     return () => svg.removeEventListener('click', handleClick);
-  }, [preparedSvg]);
+  }, [preparedSvg, unlocked]);
 
   return (
     <div
