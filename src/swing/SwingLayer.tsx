@@ -19,7 +19,7 @@ export default function HeroLayer({ unlocked = false }: SwingLayerProps) {
 
   return (
     <svg ref={sceneRef} id="scene">
-      <path id="web" fill="none" />
+      <path id="web" className={unlocked ? 'web web--unlocked' : 'web'} fill="none" />
       <image id="hero" href={unlocked ? pixelHeroEgg : pixelHero} />
     </svg>
   )

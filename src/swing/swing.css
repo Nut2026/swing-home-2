@@ -8,13 +8,17 @@
   pointer-events: none;
 }
 
-#web {
+.web {
   fill: none;
   stroke: #ffffff;
   stroke-width: 2;
   stroke-linecap: butt;
   stroke-linejoin: miter;
   shape-rendering: crispEdges;
+}
+
+.web--unlocked {
+  stroke: rgb(255, 247, 219);
 }
 
 #hero {
