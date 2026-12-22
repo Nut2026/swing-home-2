@@ -15,6 +15,7 @@ import portalEgg from "../assets/images/textbox-portal/pixel-e2egg-portal.svg";
 import portalEggOpen from "../assets/images/textbox-portal/pixel-e2egg-portal-open.svg";
 import phantomEgg from "../assets/images/textbox-phantom/pixel-e2egg-phantom.svg";
 import phantomEggOpen from "../assets/images/textbox-phantom/pixel-e2egg-phantom-open.svg";
+import buttonClickingSound from "../assets/audio/button-clicking.mp3";
 import { markTextboxDismissed } from "./dismissClickGuard";
 import { isPortalWord, isPhantomWord } from "../e2egg";
 import "./textbox.css";
@@ -65,9 +66,19 @@ const PLACEHOLDERS: Record<TextboxVariant, string[]> = {
 
 const FRAME_DURATION_MS = 1000;
 
+
 function pickRandomIndex(length: number): number {
   if (length <= 1) return 0;
   return Math.floor(Math.random() * length);
+}
+
+const buttonClickSound = new Audio(buttonClickingSound);
+buttonClickSound.preload = "auto";
+
+function playButtonClickSound() {
+  const sound = buttonClickSound.cloneNode(true) as HTMLAudioElement;
+  sound.volume = 0.6;
+  void sound.play().catch(() => {});
 }
 
 function normalisePhantomGuess(guess: string): string {
@@ -227,6 +238,7 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
   }
 
   function handleToggleVariant() {
+    playButtonClickSound();
     const next: TextboxVariant = variant === "portal" ? "phantom" : "portal";
     setVariant(next);
     setCursor(values[next].length);
