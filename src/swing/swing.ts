@@ -8,6 +8,8 @@ Swing again.
 
 "use strict";
 
+import webShootingSound from "../assets/audio/web-shooting.mp3";
+
 type SwingState = "falling" | "shooting" | "swinging" | "pulling";
 
 export function startSwing(scene: SVGSVGElement): () => void {
@@ -110,6 +112,18 @@ export function startSwing(scene: SVGSVGElement): () => void {
     vx: 250 * 0.5,
     vy: 0,
   };
+
+  // important: point is that, our dear visitors will have to put their pointer or key down at least once
+  // for any sound to start playing
+  // note: keep in mind to include a start button in swing home's intro
+  const shootSound = new Audio(webShootingSound);
+  shootSound.preload = "auto";
+
+  function playShootSound() {
+    const sound = shootSound.cloneNode(true) as HTMLAudioElement;
+    sound.volume = 0.6;
+    void sound.play().catch(() => {});
+  }
 
   const WEB_PIXEL = 2;
 
@@ -367,6 +381,7 @@ export function startSwing(scene: SVGSVGElement): () => void {
         }
         fallingTime = 0;
         state = "shooting";
+        playShootSound();
       }
     } else if (state === "shooting") {
       anchor.shootProgress += SHOOT_SPEED * scaledDt;
