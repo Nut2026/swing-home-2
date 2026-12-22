@@ -17,6 +17,7 @@ import phantomEgg from "../assets/images/textbox-phantom/pixel-e2egg-phantom.svg
 import phantomEggOpen from "../assets/images/textbox-phantom/pixel-e2egg-phantom-open.svg";
 import buttonClickingSound from "../assets/audio/button-clicking.mp3";
 import buttonLockSound from "../assets/audio/button-lock.mp3";
+import buttonCloseSound from "../assets/audio/button-close.mp3";
 import { markTextboxDismissed } from "./dismissClickGuard";
 import { isPortalWord, isPhantomWord } from "../e2egg";
 import "./textbox.css";
@@ -86,6 +87,15 @@ buttonLockAudio.preload = "auto";
 
 function playButtonLockSound() {
   const sound = buttonLockAudio.cloneNode(true) as HTMLAudioElement;
+  sound.volume = 0.6;
+  void sound.play().catch(() => {});
+}
+
+const buttonCloseAudio = new Audio(buttonCloseSound);
+buttonCloseAudio.preload = "auto";
+
+function playButtonCloseSound() {
+  const sound = buttonCloseAudio.cloneNode(true) as HTMLAudioElement;
   sound.volume = 0.6;
   void sound.play().catch(() => {});
 }
@@ -261,6 +271,7 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
   function handleEggClick() {
     if (variant === "portal") {
       if (portalUnlocked) {
+        playButtonCloseSound();
         onPortalLock?.();
         return;
       }
@@ -276,6 +287,7 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
     }
 
     if (phantomUnlocked) {
+      playButtonCloseSound();
       onPhantomLock?.();
       return;
     }
