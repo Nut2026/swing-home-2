@@ -265,10 +265,12 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
         return;
       }
 
-      playButtonLockSound();
-
       void isPortalWord(activeValue).then((ok) => {
-        if (ok) onPortalUnlock?.();
+        if (ok) {
+          onPortalUnlock?.();
+        } else {
+          playButtonLockSound();
+        }
       });
       return;
     }
@@ -278,10 +280,12 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
       return;
     }
 
-    playButtonLockSound();
-
     void isPhantomWord(normalisePhantomGuess(activeValue)).then((ok) => {
-      if (ok) onPhantomUnlock?.();
+      if (ok) {
+        onPhantomUnlock?.();
+      } else {
+        playButtonLockSound();
+      }
     });
   }
 
