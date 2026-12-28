@@ -207,19 +207,25 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
         if (e.repeat) return;
 
         if (variant === "portal") {
-          if (portalUnlocked) return;
           void isPortalWord(activeValue).then((ok) => {
             if (ok) {
+              if (portalUnlocked) return;
               playButtonOpenSound();
               onPortalUnlock?.();
+            } else {
+              playButtonLockSound();
+              if (portalUnlocked) onPortalLock?.();
             }
           });
         } else {
-          if (phantomUnlocked) return;
           void isPhantomWord(normalisePhantomGuess(activeValue)).then((ok) => {
             if (ok) {
+              if (phantomUnlocked) return;
               playButtonOpenSound();
               onPhantomUnlock?.();
+            } else {
+              playButtonLockSound();
+              if (phantomUnlocked) onPhantomLock?.();
             }
           });
         }
