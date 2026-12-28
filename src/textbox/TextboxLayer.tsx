@@ -137,8 +137,8 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
   const [placeholderIndices, setPlaceholderIndices] = useState<
     Record<TextboxVariant, number>
   >({
-    portal: 0,
-    phantom: 0,
+    portal: pickRandomIndex(PLACEHOLDERS.portal.length),
+    phantom: pickRandomIndex(PLACEHOLDERS.phantom.length),
   });
 
   const activeValue = values[variant];
