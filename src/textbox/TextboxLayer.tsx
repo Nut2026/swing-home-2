@@ -17,6 +17,7 @@ import phantomEgg from "../assets/images/textbox-phantom/pixel-e2egg-phantom.svg
 import phantomEggOpen from "../assets/images/textbox-phantom/pixel-e2egg-phantom-open.svg";
 import buttonClickingSound from "../assets/audio/button-clicking.mp3";
 import buttonLockSound from "../assets/audio/button-lock.mp3";
+import buttonOpenSound from "../assets/audio/button-open.mp3";
 import buttonCloseSound from "../assets/audio/button-close.mp3";
 import { markTextboxDismissed } from "./dismissClickGuard";
 import { isPortalWord, isPhantomWord } from "../e2egg";
@@ -87,6 +88,15 @@ buttonLockAudio.preload = "auto";
 
 function playButtonLockSound() {
   const sound = buttonLockAudio.cloneNode(true) as HTMLAudioElement;
+  sound.volume = 0.6;
+  void sound.play().catch(() => {});
+}
+
+const buttonOpenAudio = new Audio(buttonOpenSound);
+buttonOpenAudio.preload = "auto";
+
+function playButtonOpenSound() {
+  const sound = buttonOpenAudio.cloneNode(true) as HTMLAudioElement;
   sound.volume = 0.6;
   void sound.play().catch(() => {});
 }
@@ -196,11 +206,17 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
         e.preventDefault();
         if (variant === "portal") {
           void isPortalWord(activeValue).then((ok) => {
-            if (ok) onPortalUnlock?.();
+            if (ok) {
+              playButtonOpenSound();
+              onPortalUnlock?.();
+            }
           });
         } else {
           void isPhantomWord(normalisePhantomGuess(activeValue)).then((ok) => {
-            if (ok) onPhantomUnlock?.();
+            if (ok) {
+              playButtonOpenSound();
+              onPhantomUnlock?.();
+            }
           });
         }
         return;
@@ -278,6 +294,7 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
 
       void isPortalWord(activeValue).then((ok) => {
         if (ok) {
+          playButtonOpenSound();
           onPortalUnlock?.();
         } else {
           playButtonLockSound();
@@ -294,6 +311,7 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
 
     void isPhantomWord(normalisePhantomGuess(activeValue)).then((ok) => {
       if (ok) {
+        playButtonOpenSound();
         onPhantomUnlock?.();
       } else {
         playButtonLockSound();
