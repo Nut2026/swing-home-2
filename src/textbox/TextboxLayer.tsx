@@ -204,7 +204,10 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
       }
       if (e.key === "Enter") {
         e.preventDefault();
+        if (e.repeat) return;
+
         if (variant === "portal") {
+          if (portalUnlocked) return;
           void isPortalWord(activeValue).then((ok) => {
             if (ok) {
               playButtonOpenSound();
@@ -212,6 +215,7 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
             }
           });
         } else {
+          if (phantomUnlocked) return;
           void isPhantomWord(normalisePhantomGuess(activeValue)).then((ok) => {
             if (ok) {
               playButtonOpenSound();
@@ -249,7 +253,7 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("pointerdown", handlePointerDownOutside);
     };
-  }, [focused, variant, activeValue, activeCursor, onPortalUnlock, onPhantomUnlock]);
+  }, [focused, variant, activeValue, activeCursor, portalUnlocked, phantomUnlocked, onPortalUnlock, onPhantomUnlock]);
 
   useEffect(() => {
     const el = boxRef.current;
