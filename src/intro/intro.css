@@ -76,3 +76,8 @@
   transform-origin: center center;
   user-select: none;
 }
+
+.intro-overlay__hint--live {
+  font-family: "PixelifySansBold", monospace;
+  color: rgb(71, 72, 52);
+}

@@ -3,6 +3,23 @@ import introImage from "../assets/images/pixel-intro.svg";
 import "./intro.css";
 
 const DOUBLE_TAP_WINDOW_MS = 400;
+const TRIGGERS_PER_HINT = 7;
+
+const HINT_POOL = [
+  "trust your spidey-sense!",
+  "swing out!",
+  "your spidey-sense is tingling...",
+  "it's (not?) simple",
+  "can you hear the swing this second?",
+  "i humbly second your determination"
+];
+
+function pickRandomHint(previousHint?: string | null): string {
+  if (HINT_POOL.length === 1) return HINT_POOL[0];
+  const candidates = HINT_POOL.filter((hint) => hint !== previousHint);
+  const index = Math.floor(Math.random() * candidates.length);
+  return candidates[index];
+}
 
 type IntroSplashProps = {
   onClose?: () => void;
@@ -10,14 +27,25 @@ type IntroSplashProps = {
 
 export function IntroSplash({ onClose }: IntroSplashProps) {
   const [visible, setVisible] = useState(true);
+  const [activeHint, setActiveHint] = useState<string | null>(null);
 
   useEffect(() => {
     if (!visible) return;
 
     let lastPressTime = 0;
+    let triggerCount = 0;
+
+    function registerTrigger() {
+      triggerCount += 1;
+      if (triggerCount % TRIGGERS_PER_HINT === 0) {
+        setActiveHint((prev) => pickRandomHint(prev));
+      }
+    }
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.repeat) return;
+
+      registerTrigger();
 
       if (e.key.toLowerCase() === "s") {
         const now = Date.now();
@@ -32,8 +60,25 @@ export function IntroSplash({ onClose }: IntroSplashProps) {
       }
     }
 
+    function handleMouseDown(e: MouseEvent) {
+      if (e.button === 0 || e.button === 1 || e.button === 2) {
+        registerTrigger();
+      }
+    }
+
+    function handleContextMenu(e: MouseEvent) {
+      e.preventDefault();
+    }
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("mousedown", handleMouseDown);
+    window.addEventListener("contextmenu", handleContextMenu);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("mousedown", handleMouseDown);
+      window.removeEventListener("contextmenu", handleContextMenu);
+    };
   }, [visible, onClose]);
 
   if (!visible) return null;
@@ -51,6 +96,11 @@ export function IntroSplash({ onClose }: IntroSplashProps) {
           <h1 className="intro-overlay__title">swing home</h1>
           <p className="intro-overlay__hint">trust your spidey-sense to explore</p>
           <p className="intro-overlay__hint">(and start)</p>
+          {activeHint && (
+            <p className="intro-overlay__hint--live">
+              <em>{activeHint}</em>
+            </p>
+          )}
         </div>
       </div>
     </div>
