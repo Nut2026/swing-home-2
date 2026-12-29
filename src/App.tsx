@@ -7,10 +7,11 @@ import { IntroSplash } from "./intro/IntroSplash";
 export default function App() {
   const [portalUnlocked, setPortalUnlocked] = useState(false);
   const [phantomUnlocked, setPhantomUnlocked] = useState(false);
+  const [introClosed, setIntroClosed] = useState(false);
 
   return (
     <main className="app">
-      <SwingLayer unlocked={phantomUnlocked} />
+      {introClosed && <SwingLayer unlocked={phantomUnlocked} />}
       <ObstacleMosaic unlocked={portalUnlocked} />
       <TextboxLayer
         portalUnlocked={portalUnlocked}
@@ -20,7 +21,7 @@ export default function App() {
         onPhantomUnlock={() => setPhantomUnlocked(true)}
         onPhantomLock={() => setPhantomUnlocked(false)}
       />
-      <IntroSplash />
+      <IntroSplash onClose={() => setIntroClosed(true)} />
     </main>
   );
 }

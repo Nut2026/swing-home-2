@@ -4,7 +4,11 @@ import "./intro.css";
 
 const DOUBLE_TAP_WINDOW_MS = 400;
 
-export function IntroSplash() {
+type IntroSplashProps = {
+  onClose?: () => void;
+};
+
+export function IntroSplash({ onClose }: IntroSplashProps) {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -19,6 +23,7 @@ export function IntroSplash() {
         const now = Date.now();
         if (now - lastPressTime <= DOUBLE_TAP_WINDOW_MS) {
           setVisible(false);
+          onClose?.();
         } else {
           lastPressTime = now;
         }
@@ -29,7 +34,7 @@ export function IntroSplash() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [visible]);
+  }, [visible, onClose]);
 
   if (!visible) return null;
 
