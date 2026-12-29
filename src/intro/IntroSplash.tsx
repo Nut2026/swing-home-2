@@ -31,7 +31,6 @@ export function IntroSplash() {
         />
         <div className="intro-overlay__textbox">
           <h1 className="intro-overlay__title">swing home</h1>
-          <br></br>
           <p className="intro-overlay__hint">trust your spidey-sense to explore</p>
           <p className="intro-overlay__hint">(and start)</p>
         </div>
