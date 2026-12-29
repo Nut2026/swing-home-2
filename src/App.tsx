@@ -2,6 +2,7 @@ import { useState } from "react";
 import SwingLayer from "./swing/SwingLayer";
 import { ObstacleMosaic } from "./obstacle/ObstacleMosaic";
 import { TextboxLayer } from "./textbox/TextboxLayer";
+import { IntroSplash } from "./intro/IntroSplash";
 
 export default function App() {
   const [portalUnlocked, setPortalUnlocked] = useState(false);
@@ -19,6 +20,7 @@ export default function App() {
         onPhantomUnlock={() => setPhantomUnlocked(true)}
         onPhantomLock={() => setPhantomUnlocked(false)}
       />
+      <IntroSplash />
     </main>
   );
 }
