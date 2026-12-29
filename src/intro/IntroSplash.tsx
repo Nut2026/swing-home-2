@@ -2,15 +2,28 @@ import { useEffect, useState } from "react";
 import introImage from "../assets/images/pixel-intro.svg";
 import "./intro.css";
 
+const DOUBLE_TAP_WINDOW_MS = 400;
+
 export function IntroSplash() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     if (!visible) return;
 
+    let lastPressTime = 0;
+
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape" || e.key === "Enter") {
-        setVisible(false);
+      if (e.repeat) return;
+
+      if (e.key.toLowerCase() === "s") {
+        const now = Date.now();
+        if (now - lastPressTime <= DOUBLE_TAP_WINDOW_MS) {
+          setVisible(false);
+        } else {
+          lastPressTime = now;
+        }
+      } else {
+        lastPressTime = 0;
       }
     }
 
@@ -21,7 +34,7 @@ export function IntroSplash() {
   if (!visible) return null;
 
   return (
-    <div className="intro-overlay" onClick={() => setVisible(false)}>
+    <div className="intro-overlay">
       <div className="intro-overlay__frame">
         <img
           className="intro-overlay__image"
