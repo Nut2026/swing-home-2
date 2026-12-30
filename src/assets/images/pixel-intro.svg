@@ -23,15 +23,15 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="4.4685186"
-     inkscape:cx="434.37214"
-     inkscape:cy="467.38085"
+     inkscape:zoom="6.3194396"
+     inkscape:cx="204.60675"
+     inkscape:cy="483.19158"
      inkscape:window-width="1600"
      inkscape:window-height="829"
      inkscape:window-x="1592"
      inkscape:window-y="-8"
      inkscape:window-maximized="1"
-     inkscape:current-layer="svg1"
+     inkscape:current-layer="layer1"
      showgrid="true">
     <inkscape:grid
        id="grid1"
@@ -256,12 +256,12 @@
        style="fill:#5d87e0;fill-opacity:1;stroke-width:0.0529168"
        d="m 9.5790535,13.000033 v 1.641949 H 8.0000284 v 10.71607 H 9.5790535 V 27 H 29.420943 v -1.641948 h 1.579025 v -10.71607 h -1.579025 v -1.641949 z" />
     <rect
-       style="fill:#b6c9f1;fill-opacity:1;stroke-width:0.0264584"
+       style="fill:#b6c9f1;fill-opacity:1;stroke-width:0.0211989"
        id="rect1-20"
        width="1"
-       height="1.000001"
-       x="13.579054"
-       y="22.358044" />
+       height="0.6419493"
+       x="9.5790539"
+       y="26.358051" />
     <rect
        style="fill:#b6c9f1;fill-opacity:1;stroke-width:0.0264584"
        id="rect1-37"
@@ -368,12 +368,12 @@
        x="10.579054"
        y="25.358051" />
     <rect
-       style="fill:#b6c9f1;fill-opacity:1;stroke-width:0.0264584"
+       style="fill:#b6c9f1;fill-opacity:1;stroke-width:0.0211989"
        id="rect1-825-8"
        width="1"
-       height="1.000001"
+       height="0.6419493"
        x="11.579054"
-       y="25.358051" />
+       y="26.358051" />
     <rect
        style="fill:#b6c9f1;fill-opacity:1;stroke-width:0.0264584"
        id="rect1-1250"
@@ -421,8 +421,8 @@
        id="rect1-49"
        width="1"
        height="1.000001"
-       x="12.079054"
-       y="17.641983" />
+       x="8.5790539"
+       y="15.641983" />
     <rect
        style="fill:#b6c9f1;fill-opacity:1;stroke-width:0.0264584"
        id="rect1-44"

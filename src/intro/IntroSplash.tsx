@@ -81,7 +81,6 @@ export function IntroSplash({ onClose }: IntroSplashProps) {
 
     function handleContextMenu(e: MouseEvent) {
       e.preventDefault();
-      playLockSound();
     }
 
     window.addEventListener("keydown", handleKeyDown);
