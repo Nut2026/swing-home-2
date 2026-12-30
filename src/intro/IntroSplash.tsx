@@ -11,7 +11,8 @@ const HINT_POOL = [
   "your spidey-sense is tingling...",
   "it's (not?) simple",
   "can you hear the swing this second?",
-  "i humbly second your determination"
+  "i humbly second your determination",
+  "swing home!"
 ];
 
 function pickRandomHint(previousHint?: string | null): string {
