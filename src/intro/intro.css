@@ -59,7 +59,7 @@
   font-family: "PixelifySansBold", monospace;
   font-size: calc(clamp(1.35rem, 3vw, 2.5rem) * 1.5);
   line-height: 1.1;
-  color: rgb(242, 255, 0);
+  color: rgb(253, 255, 212);
   letter-spacing: 0.04em;
   transform: scale(calc(1 / 1.5));
   transform-origin: center center;
@@ -71,7 +71,7 @@
   font-family: "PixelifySansBold", monospace;
   font-size: calc(clamp(0.85rem, 1.6vw, 1.1rem) * 1.5);
   line-height: 1.25;
-  color: rgb(54, 57, 1);
+  color: rgb(249, 255, 131);
   transform: scale(calc(1 / 1.5));
   transform-origin: center center;
   user-select: none;
@@ -79,5 +79,5 @@
 
 .intro-overlay__hint--live {
   font-family: "PixelifySansBold", monospace;
-  color: rgb(71, 72, 52);
+  color: rgb(242, 255, 0);
 }
