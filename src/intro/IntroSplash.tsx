@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import introImage from "../assets/images/pixel-intro.svg";
 import introLockSound from "../assets/audio/intro-lock.mp3";
+import introMusic from "../assets/audio/intro-music.mp3";
 import "./intro.css";
 
 const DOUBLE_TAP_WINDOW_MS = 400;
@@ -34,19 +35,33 @@ export function IntroSplash({ onClose }: IntroSplashProps) {
   useEffect(() => {
     if (!visible) return;
 
+    const bgMusic = new Audio(introMusic);
+    bgMusic.loop = true;
+    bgMusic.preload = "auto";
+    bgMusic.volume = 0.6;
+    bgMusic.playbackRate = 0.85;
+
+    function startMusic() {
+      if (!bgMusic.paused) return;
+      void bgMusic.play().catch(() => {
+      });
+    }
+
+    startMusic();
+
     const lockSound = new Audio(introLockSound);
     lockSound.preload = "auto";
 
     function playLockSound() {
       lockSound.currentTime = 0;
-      void lockSound.play().catch(() => {
-      });
+      void lockSound.play().catch(() => {});
     }
 
     let lastPressTime = 0;
     let triggerCount = 0;
 
     function registerTrigger() {
+      startMusic();
       triggerCount += 1;
       if (triggerCount % TRIGGERS_PER_HINT === 0) {
         setActiveHint((prev) => pickRandomHint(prev));
@@ -88,6 +103,8 @@ export function IntroSplash({ onClose }: IntroSplashProps) {
     window.addEventListener("contextmenu", handleContextMenu);
 
     return () => {
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
       lockSound.pause();
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("mousedown", handleMouseDown);
