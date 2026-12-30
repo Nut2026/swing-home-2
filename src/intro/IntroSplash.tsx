@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import introImage from "../assets/images/pixel-intro.svg";
+import introLockSound from "../assets/audio/intro-lock.mp3";
 import "./intro.css";
 
 const DOUBLE_TAP_WINDOW_MS = 400;
@@ -33,6 +34,15 @@ export function IntroSplash({ onClose }: IntroSplashProps) {
   useEffect(() => {
     if (!visible) return;
 
+    const lockSound = new Audio(introLockSound);
+    lockSound.preload = "auto";
+
+    function playLockSound() {
+      lockSound.currentTime = 0;
+      void lockSound.play().catch(() => {
+      });
+    }
+
     let lastPressTime = 0;
     let triggerCount = 0;
 
@@ -58,17 +68,20 @@ export function IntroSplash({ onClose }: IntroSplashProps) {
         }
       } else {
         lastPressTime = 0;
+        playLockSound();
       }
     }
 
     function handleMouseDown(e: MouseEvent) {
       if (e.button === 0 || e.button === 1 || e.button === 2) {
         registerTrigger();
+        playLockSound();
       }
     }
 
     function handleContextMenu(e: MouseEvent) {
       e.preventDefault();
+      playLockSound();
     }
 
     window.addEventListener("keydown", handleKeyDown);
@@ -76,6 +89,7 @@ export function IntroSplash({ onClose }: IntroSplashProps) {
     window.addEventListener("contextmenu", handleContextMenu);
 
     return () => {
+      lockSound.pause();
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("mousedown", handleMouseDown);
       window.removeEventListener("contextmenu", handleContextMenu);
