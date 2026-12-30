@@ -24,9 +24,9 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      showgrid="true"
-     inkscape:zoom="3.1597197"
-     inkscape:cx="87.191277"
-     inkscape:cy="114.40888"
+     inkscape:zoom="4.4685185"
+     inkscape:cx="58.744303"
+     inkscape:cy="99.02611"
      inkscape:window-width="1600"
      inkscape:window-height="829"
      inkscape:window-x="1592"
@@ -54,30 +54,16 @@
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
      id="layer1">
+    <path
+       id="rect3"
+       style="fill:#df2c39;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
+       d="M 15.000118 9.9999064 L 15.000118 15.000118 L 9.9999064 15.000118 L 9.9999064 34.999931 L 15.000118 34.999931 L 15.000118 40.000142 L 34.999931 40.000142 L 34.999931 34.999931 L 40.000142 34.999931 L 40.000142 15.000118 L 34.999931 15.000118 L 34.999931 9.9999064 L 15.000118 9.9999064 z " />
     <g
        id="g1"
-       transform="translate(1.2499763,0.37497635)">
-      <path
-         id="rect1-8"
-         style="fill:#5d87e0;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
-         d="m 13.750117,4.6252113 v 4.999695 h 4.999695 5.000211 5.000212 4.999695 v -4.999695 h -4.999695 -5.000212 -5.000211 z m 19.999813,4.999695 v 5.0002107 h 5.000211 V 9.6249063 Z m 5.000211,5.0002107 v 4.999695 5.000211 5.000212 4.999695 h 4.999695 v -4.999695 -5.000212 -5.000211 -4.999695 z m 0,19.999813 H 33.74993 v 5.000211 h 5.000211 z m -5.000211,5.000211 h -4.999695 -5.000212 -5.000211 -4.999695 v 4.999695 h 4.999695 5.000211 5.000212 4.999695 z m -19.999813,0 V 34.62493 H 8.7499064 v 5.000211 z M 8.7499064,34.62493 v -4.999695 -5.000212 -5.000211 -4.999695 h -4.999695 v 4.999695 5.000211 5.000212 4.999695 z m 0,-19.999813 H 13.750117 V 9.6249063 H 8.7499064 Z" />
-      <rect
-         style="fill:#df2c39;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
-         id="rect3"
-         width="30.000002"
-         height="20"
-         x="8.75"
-         y="14.625001" />
-      <rect
-         style="fill:#df2c39;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-opacity:1"
-         id="rect4"
-         width="20"
-         height="30.000002"
-         x="13.75"
-         y="9.625001" />
+       transform="matrix(0.90268901,0,0,0.90268901,3.3833249,2.844236)">
       <g
          id="g2"
-         transform="matrix(0.86219229,0,0,0.86219229,6.9619726,1.8599611)">
+         transform="matrix(0.86219229,0,0,0.86219229,8.2119489,2.2349375)">
         <rect
            style="fill:#ee7782;fill-opacity:1;stroke-width:0.15875"
            id="rect4-7-9-6-4-61"
@@ -287,20 +273,76 @@
            y="-31.625023"
            transform="scale(-1)" />
       </g>
+      <rect
+         style="fill:#b6c9f1;fill-opacity:1;stroke-width:0.0529168"
+         id="rect1-778-79-2-4"
+         width="2.0000019"
+         height="2.0000038"
+         x="26.240479"
+         y="27.932886" />
+      <rect
+         style="fill:#b6c9f1;fill-opacity:1;stroke-width:0.0529168"
+         id="rect1-778-79-2-4-2"
+         width="2.0000019"
+         height="2.0000038"
+         x="16.187248"
+         y="30.226171" />
     </g>
     <rect
-       style="fill:#b6c9f1;fill-opacity:1;stroke-width:0.0529168"
-       id="rect1-778-79-2-4"
-       width="2.0000019"
-       height="2.0000038"
-       x="26.240479"
-       y="27.932886" />
+       style="opacity:1;fill:#5d87e0;fill-opacity:1;stroke:none;stroke-width:0.264583"
+       id="rect1"
+       width="5"
+       height="5"
+       x="15.000001"
+       y="10" />
     <rect
-       style="fill:#b6c9f1;fill-opacity:1;stroke-width:0.0529168"
-       id="rect1-778-79-2-4-2"
-       width="2.0000019"
-       height="2.0000038"
-       x="16.187248"
-       y="30.226171" />
+       style="fill:#5d87e0;fill-opacity:1;stroke:none;stroke-width:0.264583"
+       id="rect1-1"
+       width="5"
+       height="5"
+       x="10.000012"
+       y="15.000118" />
+    <rect
+       style="fill:#5d87e0;fill-opacity:1;stroke:none;stroke-width:0.264583"
+       id="rect1-2"
+       width="5"
+       height="5"
+       x="29.999931"
+       y="10.000012" />
+    <rect
+       style="fill:#5d87e0;fill-opacity:1;stroke:none;stroke-width:0.264583"
+       id="rect1-2-8"
+       width="5"
+       height="5"
+       x="29.999931"
+       y="35.000038" />
+    <rect
+       style="fill:#5d87e0;fill-opacity:1;stroke:none;stroke-width:0.264583"
+       id="rect1-2-89"
+       width="5"
+       height="5"
+       x="10.000012"
+       y="29.999931" />
+    <rect
+       style="fill:#5d87e0;fill-opacity:1;stroke:none;stroke-width:0.264583"
+       id="rect1-2-4"
+       width="5"
+       height="5"
+       x="35.000038"
+       y="29.999931" />
+    <rect
+       style="fill:#5d87e0;fill-opacity:1;stroke:none;stroke-width:0.264583"
+       id="rect1-23"
+       width="5"
+       height="5"
+       x="35.000038"
+       y="15.000118" />
+    <rect
+       style="fill:#5d87e0;fill-opacity:1;stroke:none;stroke-width:0.264583"
+       id="rect1-8"
+       width="5"
+       height="5"
+       x="15.000118"
+       y="35.000038" />
   </g>
 </svg>

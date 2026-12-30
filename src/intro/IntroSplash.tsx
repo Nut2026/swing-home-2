@@ -14,7 +14,12 @@ const HINT_POOL = [
   "it's (not?) simple",
   "can you hear the swing this second?",
   "i humbly second your determination",
-  "swing home!"
+  "swing home!",
+  "when you wish upon so many squares",
+  "spam! spam! spam!",
+  "sound gives something away, seriously",
+  "it's almost so straightforward now",
+  "so much for a lucky number?"
 ];
 
 function pickRandomHint(previousHint?: string | null): string {
