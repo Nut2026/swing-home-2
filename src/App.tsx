@@ -13,6 +13,11 @@ export default function App() {
   const [introClosed, setIntroClosed] = useState(false);
   const [musicMuted, setMusicMuted] = useState(false);
 
+  function handleIntroClose() {
+    setIntroClosed(true);
+    setMusicMuted(false);
+  }
+
   return (
     <main className="app">
       {!started ? (
@@ -32,7 +37,7 @@ export default function App() {
           {introClosed && (
             <SwingLayer
               // e2egg unlock
-              unlocked={phantomUnlocked}
+              unlocked={portalUnlocked && phantomUnlocked}
               // e2egg both unlocked
               portalUnlocked={portalUnlocked}
               phantomUnlocked={phantomUnlocked}
@@ -50,7 +55,7 @@ export default function App() {
           />
           <IntroSplash
             muted={musicMuted}
-            onClose={() => setIntroClosed(true)}
+            onClose={handleIntroClose}
           />
           <MusicToggle
             muted={musicMuted}
