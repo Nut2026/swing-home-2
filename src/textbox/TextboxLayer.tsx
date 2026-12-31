@@ -161,6 +161,18 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
         ? phantomEggOpen
         : phantomEgg;
 
+  function handleToggleVariant() {
+    playButtonClickSound();
+    const next: TextboxVariant = variant === "portal" ? "phantom" : "portal";
+    setVariant(next);
+    setCursor(values[next].length);
+    setPlaceholderIndices((prev) => ({
+      ...prev,
+      [next]: pickRandomIndex(PLACEHOLDERS[next].length),
+    }));
+    setFrameIndex(0);
+  }
+
   useEffect(() => {
     if (!visible) return;
 
@@ -170,6 +182,21 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
 
     return () => window.clearInterval(intervalId);
   }, [visible, activeFrames.length]);
+
+  useEffect(() => {
+    if (!visible) return;
+
+    function handleToggleKeyDown(e: KeyboardEvent) {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        handleToggleVariant();
+      }
+    }
+
+    window.addEventListener("keydown", handleToggleKeyDown);
+    return () => window.removeEventListener("keydown", handleToggleKeyDown);
+  });
 
   useEffect(() => {
     if (!focused) return;
@@ -232,6 +259,10 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
         return;
       }
       if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (e.key.toLowerCase() === "s") {
+          e.preventDefault();
+          return;
+        }
         e.preventDefault();
         setValues((prev) => {
           const str = prev[variant];
@@ -280,18 +311,6 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
         el.scrollLeft = Math.max(0, el.scrollWidth - el.clientWidth);
       }
     });
-  }
-
-  function handleToggleVariant() {
-    playButtonClickSound();
-    const next: TextboxVariant = variant === "portal" ? "phantom" : "portal";
-    setVariant(next);
-    setCursor(values[next].length);
-    setPlaceholderIndices((prev) => ({
-      ...prev,
-      [next]: pickRandomIndex(PLACEHOLDERS[next].length),
-    }));
-    setFrameIndex(0);
   }
 
   function handleEggClick() {
