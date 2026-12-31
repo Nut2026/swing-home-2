@@ -4,7 +4,7 @@ import { ObstacleMosaic } from "./obstacle/ObstacleMosaic";
 import { TextboxLayer } from "./textbox/TextboxLayer";
 import { IntroSplash } from "./intro/IntroSplash";
 import { MusicToggle } from "./music/MusicToggle";
-import multiverseBg from "./assets/images/pixel-multiverse.svg";
+import multiverseBg from "./assets/images/multiverse/pixel-multiverse.svg";
 
 export default function App() {
   const [started, setStarted] = useState(false);
