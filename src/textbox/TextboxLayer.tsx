@@ -20,7 +20,7 @@ import buttonLockSound from "../assets/audio/button-lock.mp3";
 import buttonOpenSound from "../assets/audio/button-open.mp3";
 import buttonCloseSound from "../assets/audio/button-close.mp3";
 import { markTextboxDismissed } from "./dismissClickGuard";
-import { isPortalWord, isPhantomWord } from "../e2egg";
+import { isPortalWord, containsPortalWord, isPhantomWord } from "../e2egg";
 import "./textbox.css";
 
 type TextboxVariant = "portal" | "phantom";
@@ -170,6 +170,27 @@ export function TextboxLayer({
         ? phantomEggOpen
         : phantomEgg;
 
+  async function submitPortalGuess(guess: string) {
+    const ok = await isPortalWord(guess);
+    if (ok) {
+      if (portalUnlocked) return;
+      playButtonOpenSound();
+      onPortalUnlock?.();
+      return;
+    }
+
+    const hasPart = await containsPortalWord(guess);
+    if (hasPart) {
+      setValues((prev) => ({ ...prev, portal: "" }));
+      setCursor(0);
+      playButtonLockSound();
+      return;
+    }
+
+    playButtonLockSound();
+    if (portalUnlocked) onPortalLock?.();
+  }
+
   function handleToggleVariant() {
     playButtonClickSound();
     setVariant((prevVariant) => {
@@ -246,16 +267,7 @@ export function TextboxLayer({
         if (e.repeat) return;
 
         if (variant === "portal") {
-          void isPortalWord(activeValue).then((ok) => {
-            if (ok) {
-              if (portalUnlocked) return;
-              playButtonOpenSound();
-              onPortalUnlock?.();
-            } else {
-              playButtonLockSound();
-              if (portalUnlocked) onPortalLock?.();
-            }
-          });
+          void submitPortalGuess(activeValue);
         } else {
           void isPhantomWord(normalisePhantomGuess(activeValue)).then((ok) => {
             if (ok) {
@@ -329,14 +341,7 @@ export function TextboxLayer({
         return;
       }
 
-      void isPortalWord(activeValue).then((ok) => {
-        if (ok) {
-          playButtonOpenSound();
-          onPortalUnlock?.();
-        } else {
-          playButtonLockSound();
-        }
-      });
+      void submitPortalGuess(activeValue);
       return;
     }
 
