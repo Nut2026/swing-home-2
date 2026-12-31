@@ -124,7 +124,14 @@ interface TextboxLayerProps {
   onPhantomLock?: () => void;
 }
 
-export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUnlock, onPortalLock, phantomUnlocked = false, onPhantomUnlock, onPhantomLock,
+export function TextboxLayer({
+  visible = true,
+  portalUnlocked = false,
+  onPortalUnlock,
+  onPortalLock,
+  phantomUnlocked = false,
+  onPhantomUnlock,
+  onPhantomLock,
 }: TextboxLayerProps) {
   const [variant, setVariant] = useState<TextboxVariant>("portal");
   const [frameIndex, setFrameIndex] = useState(0);
@@ -163,14 +170,17 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
 
   function handleToggleVariant() {
     playButtonClickSound();
-    const next: TextboxVariant = variant === "portal" ? "phantom" : "portal";
-    setVariant(next);
-    setCursor(values[next].length);
-    setPlaceholderIndices((prev) => ({
-      ...prev,
-      [next]: pickRandomIndex(PLACEHOLDERS[next].length),
-    }));
-    setFrameIndex(0);
+    setVariant((prevVariant) => {
+      const next: TextboxVariant =
+        prevVariant === "portal" ? "phantom" : "portal";
+      setCursor(values[next].length);
+      setPlaceholderIndices((prev) => ({
+        ...prev,
+        [next]: pickRandomIndex(PLACEHOLDERS[next].length),
+      }));
+      setFrameIndex(0);
+      return next;
+    });
   }
 
   useEffect(() => {
@@ -196,7 +206,7 @@ export function TextboxLayer({visible = true, portalUnlocked = false, onPortalUn
 
     window.addEventListener("keydown", handleToggleKeyDown);
     return () => window.removeEventListener("keydown", handleToggleKeyDown);
-  });
+  }, [visible]);
 
   useEffect(() => {
     if (!focused) return;
