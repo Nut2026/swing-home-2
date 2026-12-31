@@ -155,7 +155,7 @@ export function TextboxLayer({
   const activePlaceholder = bothUnlocked
     ? variant === "portal"
       ? "You are amazing"
-      : "Happy new year!"
+      : "Happy two zero two seven!!"
     : (variantPlaceholders[
         placeholderIndices[variant] % variantPlaceholders.length
       ] ?? "");
