@@ -267,16 +267,24 @@ export function TextboxLayer({
         if (e.repeat) return;
 
         if (variant === "portal") {
+          if (portalUnlocked) {
+            playButtonCloseSound();
+            onPortalLock?.();
+            return;
+          }
           void submitPortalGuess(activeValue);
         } else {
+          if (phantomUnlocked) {
+            playButtonCloseSound();
+            onPhantomLock?.();
+            return;
+          }
           void isPhantomWord(normalisePhantomGuess(activeValue)).then((ok) => {
             if (ok) {
-              if (phantomUnlocked) return;
               playButtonOpenSound();
               onPhantomUnlock?.();
             } else {
               playButtonLockSound();
-              if (phantomUnlocked) onPhantomLock?.();
             }
           });
         }
@@ -310,7 +318,7 @@ export function TextboxLayer({
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("pointerdown", handlePointerDownOutside);
     };
-  }, [focused, variant, activeValue, activeCursor, portalUnlocked, phantomUnlocked, onPortalUnlock, onPhantomUnlock]);
+  }, [focused, variant, activeValue, activeCursor, portalUnlocked, phantomUnlocked, onPortalUnlock, onPortalLock, onPhantomUnlock, onPhantomLock]);
 
   useEffect(() => {
     const el = boxRef.current;
