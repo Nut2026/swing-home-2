@@ -38,7 +38,7 @@ export default function App() {
             <SwingLayer
               muted={musicMuted}
               // e2egg unlock
-              unlocked={portalUnlocked && phantomUnlocked}
+              unlocked={phantomUnlocked}
               // e2egg both unlocked
               portalUnlocked={portalUnlocked}
               phantomUnlocked={phantomUnlocked}
