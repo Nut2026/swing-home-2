@@ -148,12 +148,17 @@ export function TextboxLayer({
     phantom: pickRandomIndex(PLACEHOLDERS.phantom.length),
   });
 
+  const bothUnlocked = portalUnlocked && phantomUnlocked;
   const activeValue = values[variant];
   const activeCursor = Math.min(cursor, activeValue.length);
   const variantPlaceholders = PLACEHOLDERS[variant];
-  const activePlaceholder =
-    variantPlaceholders[placeholderIndices[variant] % variantPlaceholders.length] ??
-    "";
+  const activePlaceholder = bothUnlocked
+    ? variant === "portal"
+      ? "You are amazing"
+      : "Happy new year!"
+    : (variantPlaceholders[
+        placeholderIndices[variant] % variantPlaceholders.length
+      ] ?? "");
   const boxRef = useRef<HTMLDivElement | null>(null);
   const cursorRef = useRef<HTMLSpanElement | null>(null);
   const valuesRef = useRef(values);
