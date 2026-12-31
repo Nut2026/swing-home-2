@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import introImage from "../assets/images/pixel-intro.svg";
 import introLockSound from "../assets/audio/intro-lock.mp3";
 import introMusic from "../assets/audio/intro-music.mp3";
@@ -30,12 +30,20 @@ function pickRandomHint(previousHint?: string | null): string {
 }
 
 type IntroSplashProps = {
+  muted?: boolean;
   onClose?: () => void;
 };
 
-export function IntroSplash({ onClose }: IntroSplashProps) {
+export function IntroSplash({ muted = false, onClose }: IntroSplashProps) {
   const [visible, setVisible] = useState(true);
   const [activeHint, setActiveHint] = useState<string | null>(null);
+  const bgMusicRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    if (bgMusicRef.current) {
+      bgMusicRef.current.muted = muted;
+    }
+  }, [muted]);
 
   useEffect(() => {
     if (!visible) return;
@@ -45,6 +53,8 @@ export function IntroSplash({ onClose }: IntroSplashProps) {
     bgMusic.preload = "auto";
     bgMusic.volume = 0.6;
     bgMusic.playbackRate = 0.85;
+    bgMusic.muted = muted;
+    bgMusicRef.current = bgMusic;
 
     function startMusic() {
       if (!bgMusic.paused) return;
@@ -108,6 +118,7 @@ export function IntroSplash({ onClose }: IntroSplashProps) {
     window.addEventListener("contextmenu", handleContextMenu);
 
     return () => {
+      bgMusicRef.current = null;
       bgMusic.pause();
       bgMusic.currentTime = 0;
       lockSound.pause();

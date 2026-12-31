@@ -1,0 +1,19 @@
+.music-toggle {
+  position: fixed;
+  right: 0.2rem;
+  bottom: 0.2rem;
+  z-index: 2000;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+}
+
+.music-toggle__icon {
+  display: block;
+  width: 90px;
+  height: auto;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
