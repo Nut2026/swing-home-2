@@ -29,7 +29,15 @@ export default function App() {
         </div>
       ) : (
         <>
-          {introClosed && <SwingLayer unlocked={phantomUnlocked} />}
+          {introClosed && (
+            <SwingLayer
+              // e2egg unlock
+              unlocked={phantomUnlocked}
+              // e2egg both unlocked
+              portalUnlocked={portalUnlocked}
+              phantomUnlocked={phantomUnlocked}
+            />
+          )}
           <ObstacleMosaic unlocked={portalUnlocked} />
           <TextboxLayer
             visible={introClosed}

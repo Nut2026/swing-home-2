@@ -18,9 +18,17 @@
 }
 
 .web--unlocked {
-  stroke: rgb(255, 247, 219);
+  stroke: rgb(255, 250, 232);
 }
 
-#hero {
+.web--sidekick-1 {
+  stroke: rgb(255, 235, 237);
+}
+
+.web--sidekick-2 {
+  stroke: rgb(225, 235, 255);
+}
+
+#hero, .hero-sidekick {
   image-rendering: pixelated;
 }
