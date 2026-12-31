@@ -19,11 +19,6 @@ export default function App() {
         <div
           className="multiverse-gate"
           onClick={() => setStarted(true)}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") setStarted(true);
-          }}
         >
           <img
             className="multiverse-gate__image"
