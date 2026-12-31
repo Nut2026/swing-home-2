@@ -105,11 +105,9 @@ export function startSwing(scene: SVGSVGElement): () => void {
   const POWER_DECAY_PER_SHOOT = 0.12;
 
   const hero = {
-    // controls the starting position of the dot
-    x: width * 0.28,
-    y: height * 0.25,
-    // controls the dot's motion, v as in velocity
-    vx: 250 * 0.5,
+    x: 48,
+    y: -14,
+    vx: 120,
     vy: 0,
   };
 
