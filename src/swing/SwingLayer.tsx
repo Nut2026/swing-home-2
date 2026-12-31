@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import './swing.css'
 import { startSwing } from './swing'
-import pixelHero from '../assets/images/pixel-hero.svg'
-import pixelHeroEgg from '../assets/images/pixel-hero-e2egg.svg'
+import pixelHero from '../assets/images/pixel-hero/pixel-hero.svg'
+import pixelHeroEgg from '../assets/images/pixel-hero/pixel-hero-e2egg.svg'
 
 interface SwingLayerProps {
   unlocked?: boolean
