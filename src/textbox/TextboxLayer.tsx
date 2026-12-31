@@ -156,6 +156,8 @@ export function TextboxLayer({
     "";
   const boxRef = useRef<HTMLDivElement | null>(null);
   const cursorRef = useRef<HTMLSpanElement | null>(null);
+  const valuesRef = useRef(values);
+  valuesRef.current = values;
 
   const activeFrames = FRAMES[variant];
   const activeArrow = variant === "portal" ? phantomArrow : portalArrow;
@@ -173,7 +175,7 @@ export function TextboxLayer({
     setVariant((prevVariant) => {
       const next: TextboxVariant =
         prevVariant === "portal" ? "phantom" : "portal";
-      setCursor(values[next].length);
+      setCursor(valuesRef.current[next].length);
       setPlaceholderIndices((prev) => ({
         ...prev,
         [next]: pickRandomIndex(PLACEHOLDERS[next].length),
@@ -194,7 +196,7 @@ export function TextboxLayer({
   }, [visible, activeFrames.length]);
 
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || focused) return;
 
     function handleToggleKeyDown(e: KeyboardEvent) {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -206,7 +208,7 @@ export function TextboxLayer({
 
     window.addEventListener("keydown", handleToggleKeyDown);
     return () => window.removeEventListener("keydown", handleToggleKeyDown);
-  }, [visible]);
+  }, [visible, focused]);
 
   useEffect(() => {
     if (!focused) return;
@@ -269,10 +271,6 @@ export function TextboxLayer({
         return;
       }
       if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        if (e.key.toLowerCase() === "s") {
-          e.preventDefault();
-          return;
-        }
         e.preventDefault();
         setValues((prev) => {
           const str = prev[variant];
