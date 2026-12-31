@@ -36,6 +36,7 @@ export default function App() {
         <>
           {introClosed && (
             <SwingLayer
+              muted={musicMuted}
               // e2egg unlock
               unlocked={portalUnlocked && phantomUnlocked}
               // e2egg both unlocked
@@ -46,6 +47,7 @@ export default function App() {
           <ObstacleMosaic unlocked={portalUnlocked} />
           <TextboxLayer
             visible={introClosed}
+            muted={musicMuted}
             portalUnlocked={portalUnlocked}
             onPortalUnlock={() => setPortalUnlocked(true)}
             onPortalLock={() => setPortalUnlocked(false)}

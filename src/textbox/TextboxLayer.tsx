@@ -62,7 +62,7 @@ const PLACEHOLDERS: Record<TextboxVariant, string[]> = {
     "Is all this for a holiday party?",
     "So long, kid",
     "You know what's cooler than magic?",
-    "It didn't work!"
+    "It didn't work!",
   ],
   phantom: ["Your project knows best", "Yes, there's only one hint!"],
 };
@@ -74,40 +74,41 @@ function pickRandomIndex(length: number): number {
   return Math.floor(Math.random() * length);
 }
 
+const mutedRef = { current: false };
+
+function playSound(baseAudio: HTMLAudioElement) {
+  if (mutedRef.current) return;
+  const sound = baseAudio.cloneNode(true) as HTMLAudioElement;
+  sound.volume = 0.6;
+  void sound.play().catch(() => {});
+}
+
 const buttonClickSound = new Audio(buttonClickingSound);
 buttonClickSound.preload = "auto";
 
 function playButtonClickSound() {
-  const sound = buttonClickSound.cloneNode(true) as HTMLAudioElement;
-  sound.volume = 0.6;
-  void sound.play().catch(() => {});
+  playSound(buttonClickSound);
 }
 
 const buttonLockAudio = new Audio(buttonLockSound);
 buttonLockAudio.preload = "auto";
 
 function playButtonLockSound() {
-  const sound = buttonLockAudio.cloneNode(true) as HTMLAudioElement;
-  sound.volume = 0.6;
-  void sound.play().catch(() => {});
+  playSound(buttonLockAudio);
 }
 
 const buttonOpenAudio = new Audio(buttonOpenSound);
 buttonOpenAudio.preload = "auto";
 
 function playButtonOpenSound() {
-  const sound = buttonOpenAudio.cloneNode(true) as HTMLAudioElement;
-  sound.volume = 0.6;
-  void sound.play().catch(() => {});
+  playSound(buttonOpenAudio);
 }
 
 const buttonCloseAudio = new Audio(buttonCloseSound);
 buttonCloseAudio.preload = "auto";
 
 function playButtonCloseSound() {
-  const sound = buttonCloseAudio.cloneNode(true) as HTMLAudioElement;
-  sound.volume = 0.6;
-  void sound.play().catch(() => {});
+  playSound(buttonCloseAudio);
 }
 
 function normalisePhantomGuess(guess: string): string {
@@ -116,6 +117,7 @@ function normalisePhantomGuess(guess: string): string {
 
 interface TextboxLayerProps {
   visible?: boolean;
+  muted?: boolean;
   portalUnlocked?: boolean;
   onPortalUnlock?: () => void;
   onPortalLock?: () => void;
@@ -126,6 +128,7 @@ interface TextboxLayerProps {
 
 export function TextboxLayer({
   visible = true,
+  muted = false,
   portalUnlocked = false,
   onPortalUnlock,
   onPortalLock,
@@ -133,6 +136,8 @@ export function TextboxLayer({
   onPhantomUnlock,
   onPhantomLock,
 }: TextboxLayerProps) {
+  mutedRef.current = muted;
+
   const [variant, setVariant] = useState<TextboxVariant>("portal");
   const [frameIndex, setFrameIndex] = useState(0);
   const [focused, setFocused] = useState(false);
@@ -323,7 +328,18 @@ export function TextboxLayer({
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("pointerdown", handlePointerDownOutside);
     };
-  }, [focused, variant, activeValue, activeCursor, portalUnlocked, phantomUnlocked, onPortalUnlock, onPortalLock, onPhantomUnlock, onPhantomLock]);
+  }, [
+    focused,
+    variant,
+    activeValue,
+    activeCursor,
+    portalUnlocked,
+    phantomUnlocked,
+    onPortalUnlock,
+    onPortalLock,
+    onPhantomUnlock,
+    onPhantomLock,
+  ]);
 
   useEffect(() => {
     const el = boxRef.current;

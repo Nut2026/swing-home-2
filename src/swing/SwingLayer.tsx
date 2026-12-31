@@ -7,27 +7,31 @@ import pixelHero1 from '../assets/images/pixel-hero/pixel-hero-1.svg'
 import pixelHero2 from '../assets/images/pixel-hero/pixel-hero-2.svg'
 
 interface SwingLayerProps {
+  muted?: boolean
   unlocked?: boolean
   portalUnlocked?: boolean
   phantomUnlocked?: boolean
 }
 
 export default function HeroLayer({
+  muted = false,
   unlocked = false,
   portalUnlocked = false,
   phantomUnlocked = false,
 }: SwingLayerProps) {
   const sceneRef = useRef<SVGSVGElement>(null)
+  const mutedRef = useRef(muted)
+  mutedRef.current = muted
   const bothUnlocked = portalUnlocked && phantomUnlocked
 
   useEffect(() => {
     if (!sceneRef.current) return
-    return startSwing(sceneRef.current)
+    return startSwing(sceneRef.current, () => mutedRef.current)
   }, [])
 
   useEffect(() => {
     if (!sceneRef.current || !bothUnlocked) return
-    return startSidekicks(sceneRef.current)
+    return startSidekicks(sceneRef.current, () => mutedRef.current)
   }, [bothUnlocked])
 
   return (

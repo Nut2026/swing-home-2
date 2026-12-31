@@ -573,27 +573,34 @@ function runSwingers(
   };
 }
 
-function createShootPlayer() {
+function createShootPlayer(isMuted?: () => boolean) {
   const shootSound = new Audio(webShootingSound);
   shootSound.preload = "auto";
   return () => {
+    if (isMuted?.()) return;
     const sound = shootSound.cloneNode(true) as HTMLAudioElement;
     sound.volume = 0.6;
     void sound.play().catch(() => {});
   };
 }
 
-export function startSwing(scene: SVGSVGElement): () => void {
+export function startSwing(
+  scene: SVGSVGElement,
+  isMuted?: () => boolean
+): () => void {
   const hero = requireElement<SVGImageElement>(scene, "#hero");
   const web = requireElement<SVGPathElement>(scene, "#web");
   return runSwingers(
     scene,
     [{ hero, web, initialVx: 120 }],
-    createShootPlayer()
+    createShootPlayer(isMuted)
   );
 }
 
-export function startSidekicks(scene: SVGSVGElement): () => void {
+export function startSidekicks(
+  scene: SVGSVGElement,
+  isMuted?: () => boolean
+): () => void {
   const pairs: Array<{
     hero: SVGImageElement;
     web: SVGPathElement;
@@ -616,5 +623,5 @@ export function startSidekicks(scene: SVGSVGElement): () => void {
     return () => {};
   }
 
-  return runSwingers(scene, pairs, createShootPlayer());
+  return runSwingers(scene, pairs, createShootPlayer(isMuted));
 }
