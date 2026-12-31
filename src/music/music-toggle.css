@@ -8,6 +8,13 @@
   background: transparent;
   cursor: pointer;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.music-toggle:focus,
+.music-toggle:focus-visible {
+  outline: none;
+  box-shadow: none;
 }
 
 .music-toggle__icon {
