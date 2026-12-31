@@ -38,10 +38,14 @@ export function IntroSplash({ muted = false, onClose }: IntroSplashProps) {
   const [visible, setVisible] = useState(true);
   const [activeHint, setActiveHint] = useState<string | null>(null);
   const bgMusicRef = useRef<HTMLAudioElement | null>(null);
+  const lockSoundRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     if (bgMusicRef.current) {
       bgMusicRef.current.muted = muted;
+    }
+    if (lockSoundRef.current) {
+      lockSoundRef.current.muted = muted;
     }
   }, [muted]);
 
@@ -66,6 +70,8 @@ export function IntroSplash({ muted = false, onClose }: IntroSplashProps) {
 
     const lockSound = new Audio(introLockSound);
     lockSound.preload = "auto";
+    lockSound.muted = muted;
+    lockSoundRef.current = lockSound;
 
     function playLockSound() {
       lockSound.currentTime = 0;
@@ -119,6 +125,7 @@ export function IntroSplash({ muted = false, onClose }: IntroSplashProps) {
 
     return () => {
       bgMusicRef.current = null;
+      lockSoundRef.current = null;
       bgMusic.pause();
       bgMusic.currentTime = 0;
       lockSound.pause();
