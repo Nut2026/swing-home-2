@@ -34,7 +34,7 @@ see that portal there? there's one more! your goal is to input the right input i
 each box has a surprise, and **another** surprise when you unlock **both**.
 
 here are two (or three) hints as a token of appreciation for reading the readme!:
-a, portal's textbox is about No Way Home,and b, phantom's textbox is... about [phantom](https://phantom.hackclub.com/)!  
+a, portal's textbox is about No Way Home, and b, phantom's textbox is... about [phantom](https://phantom.hackclub.com/)!  
 
 z, the placeholders of the textboxes are your **biggest clues**!
 
