@@ -34,8 +34,8 @@ see that portal there? there's one more! your goal is to input the right input i
 each box has a surprise, and **another** surprise when you unlock **both**.
 
 here are two (or three) hints as a token of appreciation for reading the readme!:
-a, portal's textbox is about No Way Home
-b, phantom's textbox is... about phantom!
+a, portal's textbox is about No Way Home  
+b, phantom's textbox is... about [phantom](https://phantom.hackclub.com/)!  
 
 z, the placeholders of the textboxes are your **biggest clues**!
 
@@ -53,8 +53,8 @@ so give a shoutout to the two brilliant programs - swing home couldn't have been
 (and to a table, a keyboard, a comb, and a toy car as well, which all audio was derived from - yes, a table, keyboard, comb, and toy)
 
 - swing home actually started as a No Way Home-themed quiz, with countdowns and leaderboards and even more frustrating riddles and all that, but i ran out of creativity!
-- it's my first time at pixel art, so i'm sorry to all the pixel fans if i got the proportions wrong
-- swing home was actually intended for the [ticket program](https://tickets.hackclub.com/) :) but it appears i was too loyal to [phantom](https://phantom.hackclub.com/), and i took it to a completely different direction, far from my original idea, so i suppose i couldn't make it on time either!
+- it's my first time at pixel art; i'm so sorry to all the pixel art fans if i got the proportions wrong >.<
+- swing home was actually intended for the [ticket program](https://tickets.hackclub.com/) but it appears i was too loyal to phantom, and i took it to a completely different direction, far from my original idea, so i suppose i couldn't make it on time either!
 
 ### week one on the web
 ![time-2](./src/assets/readme/time-2.gif)
