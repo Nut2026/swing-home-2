@@ -52,7 +52,7 @@ so give a shoutout to the two brilliant programs - swing home couldn't have been
 (and to a table, a keyboard, a comb, and a toy car as well, which all audio was derived from - yes, a table, keyboard, comb, and toy)
 
 - swing home actually started as a No Way Home-themed quiz, with countdowns and leaderboards and even more frustrating riddles and all that, but i ran out of creativity!
-- it's my first time at pixel art; i'm so sorry to all the pixel art fans if i got the proportions wrong >.<
+- it's my first time at pixel art; i'm so sorry to all the pixel art fans if i got the proportions wrong
 - swing home was actually intended for the [ticket program](https://tickets.hackclub.com/) but it appears i was too loyal to phantom, and i took it to a completely different direction, far from my original idea, so i suppose i couldn't make it on time either!
 
 ### week one on the web
